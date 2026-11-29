@@ -1,4 +1,4 @@
-export async function upsertDiscoveryIssue({ github, owner, repo, title, marker, body }) {
+export async function upsertDiscoveryIssue({ github, owner, repo, title, marker, body, issueAuthor }) {
   if (!marker.startsWith('<!--') || !marker.endsWith('-->')) throw new Error('Issue marker must be an HTML comment');
   const renderedBody = `${marker}\n${String(body).slice(0, 60_000)}`;
   const issues = await github.paginate(github.rest.issues.listForRepo, {
@@ -9,6 +9,7 @@ export async function upsertDiscoveryIssue({ github, owner, repo, title, marker,
   });
   const existing = issues.find((issue) => !issue.pull_request
     && issue.title === title
+    && (!issueAuthor || issue.user?.login === issueAuthor)
     && String(issue.body ?? '').includes(marker));
   if (!existing) {
     const created = await github.rest.issues.create({ owner, repo, title, body: renderedBody });
@@ -28,10 +29,13 @@ export async function upsertDiscoveryIssue({ github, owner, repo, title, marker,
   return { action: 'updated', issueNumber: existing.number };
 }
 
-export async function syncThresholdIssue({ github, owner, repo, title, marker, body, active }) {
-  if (active) return upsertDiscoveryIssue({ github, owner, repo, title, marker, body });
+export async function syncThresholdIssue({ github, owner, repo, title, marker, body, active, issueAuthor }) {
+  if (active) return upsertDiscoveryIssue({ github, owner, repo, title, marker, body, issueAuthor });
   const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'all', per_page: 100 });
-  const existing = issues.find((issue) => !issue.pull_request && issue.title === title && String(issue.body ?? '').includes(marker));
+  const existing = issues.find((issue) => !issue.pull_request
+    && issue.title === title
+    && (!issueAuthor || issue.user?.login === issueAuthor)
+    && String(issue.body ?? '').includes(marker));
   if (!existing || existing.state === 'closed') return { action: 'absent', issueNumber: existing?.number ?? null };
   await github.rest.issues.update({
     owner,
