@@ -150,7 +150,7 @@
 
 ## 开发工具
 
-共 24 个连接器。
+共 25 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -172,6 +172,7 @@
 | [Playwright](../connectors/playwright.json) | 浏览器自动化 / 页面检查 / 交互测试 / 可访问性快照 | Microsoft | none | 公共目录 | unverified |
 | [PolarDB-X](../connectors/polardb.json) | 数据库连接 / SQL 查询 / 元数据分析 | 阿里云 | api-key | 公共目录 | unverified |
 | [PostgreSQL](../connectors/postgresql.json) | 连接档案 / SQL 查询 / Schema 分析 / 数据库管理 | Microsoft | api-key | 公共目录 | unverified |
+| [ReMCP](../connectors/remcp.json) | 安全连接远程电脑，管理文件、终端与浏览器 | ReMCP | oauth2-pkce | 公共目录 | unverified |
 | [Render](../connectors/render.json) | 服务部署 / 日志 / 指标 / 数据库管理 | Render | bearer | 公共目录 | unverified |
 | [Sentry](../connectors/sentry.json) | Issue / 事件 / Trace / 性能与生产问题分析 | Sentry | oauth2-pkce | 公共目录 | unverified |
 | [SHOPLINE 开发者 MCP](../connectors/shopline-developer-mcp.json) | 开发文档 / Admin REST API / GraphQL Schema / 代码校验 | SHOPLINE | none | 公共目录 | pass |
