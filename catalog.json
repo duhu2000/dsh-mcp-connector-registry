@@ -6029,7 +6029,7 @@
       "id": "remcp",
       "name": "ReMCP",
       "vendor": "ReMCP",
-      "icon": "🖥️",
+      "icon": "https://raw.githubusercontent.com/getremcp/remcp/1c3911971d0629b7b5dcf7c264754e088ce0d0aa/assets/remcp-marketplace-400.png",
       "category": "开发工具",
       "summary": "安全连接远程电脑，管理文件、终端与浏览器",
       "description": "通过 OAuth 授权连接自己已配对的 Windows、macOS 或 Linux 电脑。支持文件管理、终端、浏览器自动化、桌面交互和系统诊断。需要 ReMCP 账户和已配对设备；实际工具和权限由设备配置及用户授权决定。写入、删除和终端命令可能改变设备状态，请先确认目标与操作权限。服务计划及可能费用以官网为准。",
