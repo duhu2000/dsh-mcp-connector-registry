@@ -7531,6 +7531,74 @@
     },
     {
       "schemaVersion": 1,
+      "id": "weathercn-weather-data",
+      "name": "华风爱科 · 气象数据",
+      "vendor": "华风爱科气象科技（北京）有限公司",
+      "icon": "🌦️",
+      "category": "调研分析",
+      "summary": "实况天气 / 逐日与逐小时预报 / 预警 / 空气质量",
+      "description": "通过华风爱科官方 Python MCP 程序查询天气、预报、预警、空气质量和生活指数。标准版使用本人应用的 openAPI Key，与 REST API 共用额度；需按官网要求注册、实名认证并创建应用。免费额度仅限经审核许可载体内的内部测试与业务评估，生产、对公众服务或商业用途需另签书面合同。数据来源须标注华风爱科，不共享账号、不转售数据。标准版不包含需要 JV Key 的台风、天文及潮汐权限；工具显示不等于账号已获权限。程序固定为 0.3.4，需 DSH 主机可运行 uvx；已禁用 VS Code 规则自动写入。本机工具发现及用户提供的 DSH 清单均为 19 个工具；用户报告的一次北京实况查询通过，其余 18 个工具未逐项验收。验收中降水量字段缺失，风速与摘要风力等级口径不一致，使用时须保留缺失值并核对原始字段。",
+      "tags": [
+        "华风爱科",
+        "WeatherCN",
+        "天气",
+        "气象预警",
+        "API Key",
+        "stdio"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://platform.weathercn.com/doc/mcp.html",
+      "auth": {
+        "mode": "api-key",
+        "credentialName": "华风爱科 openAPI Key",
+        "credentialDescription": "在官方平台注册并实名认证，在应用管理获取标准版 Key。无需独立 MCP Key；由本机程序通过环境变量读取。免费配额仅用于内部业务评估。",
+        "credentialHelpUrl": "https://platform.weathercn.com/doc/resources/mcp-config.html",
+        "credentialHelpLabel": "官方 MCP 配置指南",
+        "credentialFields": [
+          {
+            "key": "openapiKey",
+            "label": "openAPI Key",
+            "placeholder": "仅在本机填写 Key",
+            "required": true,
+            "secret": true
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "weatherwork",
+          "serverName": "weathercn_weather_data",
+          "transport": "stdio",
+          "command": "uvx",
+          "args": [
+            "--python",
+            "3.12",
+            "--default-index",
+            "https://pypi.org/simple",
+            "--from",
+            "weatherwork-consumer-mcp==0.3.4",
+            "weatherwork-consumer-mcp"
+          ],
+          "env": {
+            "WEATHERWORK_SKIP_VSCODE_AUTO_SYNC": "1"
+          },
+          "credentialBindings": {
+            "WEATHERCN_OPENAPI_KEY": "openapiKey"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询北京实况天气",
+          "server": "weatherwork",
+          "text": "使用 get_current_weather 查询北京市当前实况天气，location=\"北京市\"、language=\"zh-cn\"、units=\"metric\"。仅调用该 MCP 工具一次；该工具可能在内部请求地点解析、实况、逐小时预报与预警，不将一次 MCP 调用等同于一次 API 额度。报告实际返回地点、观测时间、温度与单位、天气状况及缺失字段，标注数据来自华风爱科；不自动追加其他 MCP 工具调用。降水量为 null 应标记缺失，不作为零值；has_precip=false 仅表示当前降水标志。若风速与摘要风力等级冲突，应明确披露而不自行合并。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "wecom",
       "name": "企业微信（社区）",
       "vendor": "社区连接器",
