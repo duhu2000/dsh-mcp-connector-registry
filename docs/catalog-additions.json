@@ -1,5 +1,11 @@
 [
   {
+    "id": "pharmacodia-drug-data",
+    "publishedOn": "2026-12-02",
+    "pr": 135,
+    "acceptance": "DuHu 批准上架。按用户提供的结果确认 DSH 连接及 8 个工具发现，一次 yd_drug_search 伊布替尼检索返回 1 条，药名、全球/中国研发状态、原研公司及 BTK 靶点核对通过。原始响应、实际扣费和数据更新时间未独立核对，其余 7 个工具未逐项验收。采用 Bearer API Key，按工具扣减积分；官方 MCP 服务条款已核实，数据使用遵循内部分析、来源标注及再分发限制。"
+  },
+  {
     "id": "arca-life-sciences",
     "publishedOn": "2026-11-26",
     "pr": 126,
