@@ -41,7 +41,7 @@
 
 ## 调研分析
 
-共 56 个连接器。
+共 57 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -81,6 +81,7 @@
 | [OpenStreetMap 全球地理数据](../connectors/openstreetmap-geospatial-data.json) | 地点搜索 / 反向地理编码 / POI / Overpass 空间查询 | cyanheads（独立社区项目） | none | 公共目录 | pass |
 | [Patentics 专利检索与分析](../connectors/patentics-patent-research.json) | 专利检索 / 权利要求 / 法律状态 / 技术分析 | Patentics | api-key | 公共目录 | pass |
 | [智慧芽专利与文献](../connectors/patsnap.json) | 全球专利 / 科学文献 / 研发情报检索 | PatSnap / 智慧芽 | bearer | 公共目录 | unverified |
+| [药渡 · 药物研发数据](../connectors/pharmacodia-drug-data.json) | 药物研发 / 中国注册与批准 / 医药交易 | 药渡（Pharmacodia） | bearer | 公共目录 | pass |
 | [Product Hunt](../connectors/producthunt.json) | 产品发现 / 搜索 / 榜单 / GraphQL 数据分析 | 社区连接器 | bearer | 公共目录 | unverified |
 | [PubMed 生物医学文献](../connectors/pubmed-biomedical-literature.json) | PubMed / Europe PMC / MeSH / 引用与开放全文 | cyanheads（独立社区项目） | none | 公共目录 | pass |
 | [RCSB PDB](../connectors/rcsb-pdb.json) | 蛋白质结构 / 序列 / 配体 / 注释与交叉引用 | RCSB Protein Data Bank | none | 公共目录 | pass |

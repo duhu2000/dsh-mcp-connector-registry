@@ -5162,6 +5162,52 @@
     },
     {
       "schemaVersion": 1,
+      "id": "pharmacodia-drug-data",
+      "name": "药渡 · 药物研发数据",
+      "vendor": "药渡（Pharmacodia）",
+      "icon": "💊",
+      "category": "调研分析",
+      "summary": "药物研发 / 中国注册与批准 / 医药交易",
+      "description": "连接药渡官方药物数据 MCP，查询全球药物研发摘要与详情、中国注册申报、NMPA 批准及医药交易信息。使用本人或企业授权范围内的药渡 API Key，按工具调用预扣积分；实际价格、返还与有效期以服务目录及账号规则为准。数据用于内部查询分析；对外有限引用须注明“药渡”，未经书面许可不得转售、系统性再分发、批量重建数据库或境外持久化存储；应避免查询数据用于客户端模型训练。已按用户提供的结果确认连接、8 个工具发现及一次伊布替尼药物检索通过，其余 7 个工具尚未逐项验收。保留来源、日期口径与缺失字段；不用于临床诊疗。此卡片仅接入药物服务，不包含其他药渡服务。",
+      "tags": [
+        "药渡",
+        "Pharmacodia",
+        "医药研发",
+        "医药交易",
+        "NMPA",
+        "API Key",
+        "按量计费"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://open.pharmacodia.com/",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "药渡 API Key",
+        "credentialPlaceholder": "填写 API Key，不加 Bearer 前缀",
+        "credentialDescription": "使用药渡账号登录开放平台并同意服务协议，在个人中心 → API 密钥创建 Key；仅在本机填写。调用按工具价格扣减账号积分，服务协议：https://open.pharmacodia.com/legal#terms。",
+        "credentialHelpUrl": "https://open.pharmacodia.com/docs/quick-start",
+        "credentialHelpLabel": "药渡官方接入指南"
+      },
+      "servers": [
+        {
+          "serverKey": "yd-drug",
+          "serverName": "pharmacodia_drug_data",
+          "transport": "streamable-http",
+          "url": "https://open.pharmacodia.com/mcp/yd-drug"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询伊布替尼研发摘要",
+          "server": "yd-drug",
+          "text": "使用 yd_drug_search 查询伊布替尼（ibrutinib）的药物摘要。先核对真实 Schema，以 drugSearchQuery 对象传入 question、drug_name=[\"ibrutinib\"]、page=1。只执行一次检索，展示中英文名、全球与中国最高研发状态、原研公司和主要靶点，注明数据来自药渡。区分批准日期与数据更新时间，未返回的字段如实标为缺失；不自动调用详情、不翻页，不把药物状态摘要解释为当前完整适应症批准范围。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "pixso",
       "name": "Pixso",
       "vendor": "Pixso",
