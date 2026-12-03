@@ -4,20 +4,23 @@
 
 ## 企业数据
 
-共 2 个连接器。
+共 4 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
 | [企查查·企业工商](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json) | 一站式企业工商 / 股权 / 经营信息查询 | 企查查 Qichacha | oauth2-pkce | 插件内置 | 未提供独立探测记录 |
 | [企查查·招投标](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json) | 招投标公告 / 中标结果 / 采购信息 | 企查查 Qichacha | oauth2-pkce | 插件内置 | 未提供独立探测记录 |
+| [爱企查·企业工商](../connectors/aiqicha-business.json) | 企业工商登记 / 股东与对外投资 / 司法风险 / 知识产权 / 招投标 | 爱企查 | oauth2-pkce | 公共目录 | unverified |
+| [爱企查·招投标](../connectors/aiqicha-tender.json) | 招标与中标公告检索 / 采购意向 / 拟在建项目 / 公告详情 / 企业招投标记录 | 爱企查 | oauth2-pkce | 公共目录 | unverified |
 
 ## 法律合规
 
-共 7 个连接器。
+共 8 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
 | [企查查·法律数据](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json) | 法规条文 / 司法案例检索与核验 | 企查查 Qichacha | oauth2-pkce | 插件内置 | 未提供独立探测记录 |
+| [爱企查·法律专家](../connectors/aiqicha-legal.json) | 法条与法规检索 / 案例检索 / 案情分析 / 法律文书 / 引用核验 | 爱企查 | oauth2-pkce | 公共目录 | unverified |
 | [巴西参议院开放数据](../connectors/brazil-senate-open-data.json) | 法案进程 / 表决与委员会 / 议员活动 / 采购预算 | Sidney Bissoli（独立社区项目） | none | 公共目录 | pass |
 | [元典法律数据](../connectors/huayu-legal.json) | 法规 / 案例 / 企业 / 证券法律数据 | 华宇元典 | bearer | 公共目录 | unverified |
 | [摩知轮商标检索](../connectors/mozlen-trademark.json) | 国内外商标 / 图形近似 / 公告 / 商标裁文 | 摩知轮（北京摩知轮科技有限公司） | oauth2-pkce | 公共目录 | pass |
