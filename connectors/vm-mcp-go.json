@@ -20,7 +20,7 @@
       "serverKey": "vm-mcp-go",
       "serverName": "vm-mcp-go",
       "command": "npx",
-      "args": ["-y", "github:zhiliaoya/vm-mcp-go"],
+      "args": ["-y", "github:zhiliaoya/vm-mcp-go#v1.4.1"],
       "transport": "stdio"
     }
   ]

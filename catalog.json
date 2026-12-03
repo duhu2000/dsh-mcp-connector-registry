@@ -7509,7 +7509,7 @@
           "command": "npx",
           "args": [
             "-y",
-            "github:zhiliaoya/vm-mcp-go"
+            "github:zhiliaoya/vm-mcp-go#v1.4.1"
           ],
           "transport": "stdio"
         }
