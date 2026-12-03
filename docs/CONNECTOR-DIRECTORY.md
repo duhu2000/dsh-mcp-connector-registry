@@ -152,7 +152,7 @@
 
 ## 开发工具
 
-共 24 个连接器。
+共 25 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -180,6 +180,7 @@
 | [Supabase](../connectors/supabase.json) | 项目 / Postgres / 边缘函数 / 分支管理 | Supabase | bearer | 公共目录 | unverified |
 | [Temporal](../connectors/temporal.json) | Temporal 文档检索 / 工作流开发知识 | Temporal Technologies | oauth2-pkce | 公共目录 | unverified |
 | [Vercel](../connectors/vercel.json) | 项目 / 部署 / 日志 / Serverless 应用管理 | Vercel | oauth2-pkce | 公共目录 | unverified |
+| [VM MCP（本地测试机）](../connectors/vm-mcp-go.json) | 本地测试机 SSH 运维：部署、验证、端口转发 | zhiliaoya | none | 公共目录 | unverified |
 
 ## 办公协作
 
