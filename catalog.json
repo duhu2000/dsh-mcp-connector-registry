@@ -556,6 +556,68 @@
     },
     {
       "schemaVersion": 1,
+      "id": "beacon-mfg",
+      "name": "供应商灯塔 BeaconMFG",
+      "vendor": "比慷塔智能科技（贵州）有限公司",
+      "icon": "https://raw.githubusercontent.com/eiry16/beacon-mfg/main/connectors/beacon-mfg/icon.png",
+      "category": "企业数据",
+      "summary": "检索中国供应商与企业名录：关键词/国标行业/USCC、能力卡与多轮寻源，免费无需密钥",
+      "description": "只读检索 21 万+条中国企业与个体工商户公开名录，覆盖 GB/T 4754 全部门类，支持关键词、城市、国标小类码与 18 位统一社会信用代码检索，可读取能力卡、政务事实卡并发起多轮寻源。检索列表只返回精简档案与是否有电话的标记；电话号码等联系方式需按 id 单独取证，不随列表下发。服务免费、无需注册与 API Key，匿名额度按出口 IP 计，回执 quota 字段给出剩余量。所有工具只读，不写业务数据、不参与交易；供应商入驻/认领工具只返回控制台入口，需用户本人完成短信验证。未填报的硬指标保持空值，不作推断。",
+      "tags": [
+        "供应商寻源",
+        "企业名录",
+        "制造业",
+        "国标行业",
+        "统一社会信用代码",
+        "只读检索"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://github.com/eiry16/beacon-mfg/blob/main/mcp/README.md",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "beacon-mfg",
+          "url": "https://beacon-mfg.pages.dev/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "promptVariables": [
+        {
+          "name": "query",
+          "label": "查找目标",
+          "placeholder": "例如：苏州 工业视觉检测；贵阳 牛肉粉",
+          "required": true
+        },
+        {
+          "name": "city",
+          "label": "城市（可选）",
+          "placeholder": "例如：苏州",
+          "required": false
+        }
+      ],
+      "prompts": [
+        {
+          "title": "找供应商",
+          "text": "用 BeaconMFG 检索 {{query}}，列出企业名、所在城市、国标行业与灯牌等级，并说明每条的匹配依据。",
+          "server": "main"
+        },
+        {
+          "title": "按能力域找厂",
+          "text": "用 BeaconMFG 找 {{query}} 相关厂商，优先展示已认领且有 L2 能力卡的；未填报的硬指标请留空，不要推断。",
+          "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "bis-global-statistics",
       "name": "BIS 全球银行与金融统计",
       "vendor": "Pipeworx（独立第三方服务）",
