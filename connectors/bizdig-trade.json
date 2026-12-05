@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "bizdig-trade",
+  "name": "BizDig 贸易分析",
+  "vendor": "DES-Hy",
+  "icon": "https://des-hy.com/icon.svg",
+  "category": "调研分析",
+  "summary": "HS 编码匹配 / 出口市场筛选 / 贸易趋势 / 双边进口额 / 产业集群",
+  "description": "中国外贸出口分析的数据底座，6 个只读工具：产品关键词匹配 HS 编码；按 GDP 等宏观指标筛选候选出口市场；目标国自华进口的季度趋势与年化增长率；目标国自华年度进口额；国内产业集群城市；对 Agent 结论做交叉验证。数据来自 UN Comtrade 官方统计与世界银行 WDI，年度数据有 12–18 个月发布滞后。全部工具只读，不写入或修改任何外部数据，不含大模型调用。费用：每个 API Key 每日 20 次免费调用，超出后当日返回降级结果，UTC 0 点重置；目前不提供付费档。服务开源（Apache-2.0），可自行部署并自定额度：https://github.com/alonexun/bizdig-trade",
+  "tags": ["外贸", "出口", "HS编码", "贸易数据", "UN Comtrade", "产业集群", "出海"],
+  "published": true,
+  "featured": false,
+  "homepage": "https://des-hy.com/signup",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "api-key",
+    "apiKeyHeader": "x-api-key",
+    "credentialName": "API Key",
+    "credentialPlaceholder": "bt_xxxxxxxxxxxxxxxx",
+    "credentialDescription": "API Key 仅保存在你的 DSH 本机。每个 Key 每日 20 次免费工具调用，超出后当日降级，UTC 0 点重置。",
+    "credentialHelpLabel": "自助申请 API Key",
+    "credentialHelpUrl": "https://des-hy.com/signup"
+  },
+  "servers": [
+    {
+      "serverKey": "main",
+      "serverName": "bizdig-trade",
+      "url": "https://des-hy.com/mcp",
+      "transport": "streamable-http"
+    }
+  ],
+  "prompts": [
+    {
+      "title": "查 HS 编码",
+      "text": "锂电池的 HS 编码是什么？",
+      "server": "main"
+    },
+    {
+      "title": "筛选出口市场",
+      "text": "锂电池出口东南亚，先帮我筛选几个候选市场",
+      "server": "main"
+    },
+    {
+      "title": "双边进口额",
+      "text": "越南从中国买了多少锂电池？年度金额",
+      "server": "main"
+    },
+    {
+      "title": "季度进口趋势",
+      "text": "锂电池在日本的季度进口趋势怎么样",
+      "server": "main"
+    },
+    {
+      "title": "产业集群",
+      "text": "锂电池的产业集群在哪些城市",
+      "server": "main"
+    }
+  ]
+}
