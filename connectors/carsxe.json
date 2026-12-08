@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "carsxe",
+  "name": "CarsXE · 车辆数据",
+  "vendor": "CarsXE",
+  "icon": "https://mcp.carsxe.com/logo.png",
+  "category": "调研分析",
+  "summary": "VIN 解码 / 车牌解码 / 车辆历史 / 召回 / 市场估值 / OBD 故障码",
+  "description": "接入 CarsXE 官方远程 MCP Server，查询车辆数据：VIN 规格解码、国际 VIN 解码、车牌解码、车辆历史报告、市场估值、车辆图片、安全召回（按 VIN、按年份/品牌/车型，或最多 10,000 个 VIN 的异步批量任务）、留置权与盗抢记录、年份/品牌/车型目录、OBD-II 故障码解读，以及从图片识别 VIN 和车牌。使用 OAuth 2.1 + PKCE 授权：首次连接时在 CarsXE 授权页登录并批准访问，无需粘贴 API Key。CarsXE 为付费 API，调用需账号有有效订阅，费用以 CarsXE 账号套餐为准。submit_recalls_batch 会创建异步批量召回任务，不是只读操作；其余工具为只读查询。",
+  "tags": ["CarsXE", "车辆数据", "VIN", "车牌", "召回", "OAuth", "官方 MCP"],
+  "published": true,
+  "featured": false,
+  "homepage": "https://docs.carsxe.com/docs/integrations/mcp",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "oauth2-pkce",
+    "issuer": "https://mcp.carsxe.com",
+    "scope": "mcp",
+    "clientName": "DeepSeek Harness - CarsXE MCP",
+    "tokenEndpointAuthMethod": "none",
+    "grantSharing": "connector"
+  },
+  "servers": [
+    {
+      "serverKey": "carsxe",
+      "serverName": "carsxe",
+      "url": "https://mcp.carsxe.com/mcp?source=dsh",
+      "oauthResource": "https://mcp.carsxe.com/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "promptVariables": [
+    {
+      "name": "vin",
+      "label": "17 位 VIN",
+      "placeholder": "请输入要查询的 17 位 VIN",
+      "required": true
+    }
+  ],
+  "prompts": [
+    {
+      "title": "解读 OBD 故障码",
+      "text": "用 CarsXE 的 decode_obd_code 解读 OBD-II 故障码 P0300，说明诊断信息；只做这一次只读查询，不提交批量任务。",
+      "server": "carsxe"
+    },
+    {
+      "title": "查询 VIN 规格与召回",
+      "text": "用 CarsXE 的 get_vehicle_specs 查询 VIN {{vin}} 的车辆规格，再用 get_vehicle_recalls 查询该 VIN 的召回信息；只做只读查询，不提交批量任务。",
+      "server": "carsxe"
+    }
+  ]
+}
