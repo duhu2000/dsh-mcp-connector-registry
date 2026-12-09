@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "houzi8-music",
+  "name": "猴子音悦 · 版权音乐曲库",
+  "vendor": "猴子音悦（上海）网络科技有限公司",
+  "category": "设计创意",
+  "summary": "搜索正版商用音乐、音效与歌曲，查询曲目详情与授权方式",
+  "description": "通过 MCP 检索猴子音悦（houzi8.com）正版版权曲库：按关键词或情绪/场景/风格/乐器标签搜索配乐、音效与歌曲，查看曲目详情、试听链接与商用授权方式。所有工具均为只读查询，不产生写入或付费操作；购买与下载请跳转曲目页面。需要用户自行申请 API Key，Key 仅保存在用户本机。费用与权限以猴子音悦官网说明为准。",
+  "tags": ["音乐", "音效", "版权", "配乐", "商用授权"],
+  "published": true,
+  "featured": false,
+  "homepage": "https://houzi8.com/",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "api-key",
+    "apiKeyHeader": "x-api-key",
+    "credentialName": "API Key",
+    "credentialPlaceholder": "请输入猴子音悦 MCP API Key",
+    "credentialDescription": "API Key 仅保存在用户本机 DSH，不会进入公开目录。请通过下方“获取 API Key”前往猴子音悦 MCP 密钥页获取；如该页面暂不可用，可通过 API 合作页（https://houzi8.com/cooperationApi）留资，或添加客户经理微信：13621691574（詹经理）/ 17521769651（祝经理）。",
+    "credentialHelpLabel": "获取 API Key",
+    "credentialHelpUrl": "https://houzi8.com/mcp-key.html"
+  },
+  "servers": [
+    {
+      "serverKey": "main",
+      "serverName": "houzi8-music",
+      "url": "https://api.houzi8.com/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "title": "找一段适合企业宣传片的配乐",
+      "text": "用猴子音悦工具搜索适合企业宣传片的励志配乐，返回曲目名、BPM、试听链接和曲目页链接。",
+      "server": "main"
+    },
+    {
+      "title": "查询某首曲目的授权方式",
+      "text": "先搜索一首轻快的背景音乐，然后查询第一首结果的商用授权方式。",
+      "server": "main"
+    }
+  ]
+}
