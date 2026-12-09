@@ -135,12 +135,13 @@
 
 ## 设计创意
 
-共 10 个连接器。
+共 11 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
 | [Canva 可画](../connectors/canva.json) | 设计搜索 / 内容读取 / 设计与素材管理 | Canva | oauth2-pkce | 公共目录 | unverified |
 | [draw.io](../connectors/drawio.json) | 流程图 / 架构图 / Mermaid / draw.io XML | JGraph / draw.io | none | 公共目录 | pass |
+| [猴子音悦 · 版权音乐曲库](../connectors/houzi8-music.json) | 搜索正版商用音乐、音效与歌曲，查询曲目详情与授权方式 | 猴子音悦（上海）网络科技有限公司 | api-key | 公共目录 | unverified |
 | [可灵 AI（AceDataCloud）](../connectors/kling.json) | 文生视频 / 图生视频 / 任务进度与结果查询 | AceDataCloud 社区网关 | bearer | 公共目录 | unverified |
 | [MasterGo Magic MCP](../connectors/mastergo.json) | 设计稿解析 / 设计系统 / 代码生成辅助 | MasterGo | bearer | 公共目录 | unverified |
 | [MediaKit CLI](../connectors/mediakit.json) | 音频 / 视频 / 图像处理与媒体工作流 | Agent Utility 社区 | none | 公共目录 | unverified |
