@@ -41,7 +41,7 @@
 
 ## 调研分析
 
-共 58 个连接器。
+共 59 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -98,6 +98,7 @@
 | [飞常准航空数据](../connectors/variflight-aviation-data.json) | 航班动态 / 中转方案 / 机场天气 / 实时位置 / 机票价格 | 飞常准（VariFlight） | api-key | 公共目录 | pass |
 | [万方学术文献](../connectors/wanfang-literature-data.json) | 中文文献检索 / 学术资料 / 引文研究 | 万方数据 | oauth2-pkce | 公共目录 | pass |
 | [华风爱科 · 气象数据](../connectors/weathercn-weather-data.json) | 实况天气 / 逐日与逐小时预报 / 预警 / 空气质量 | 华风爱科气象科技（北京）有限公司 | api-key | 公共目录 | pass |
+| [WebRouter·网络搜索](../connectors/web-router.json) | 免密网页搜索 / 网页正文抽取 / 多搜索后端统一接口 | WebRouter | none | 公共目录 | unverified |
 | [Wolfram](../connectors/wolfram.json) | 可计算知识 / Wolfram&#124;Alpha / 符号与数值计算 | Wolfram Research | none | 公共目录 | unverified |
 | [世界银行 Data360](../connectors/world-bank-data360.json) | 发展指标 / 国家对比 / 时间序列 / 元数据与图表 | World Bank Group | none | 公共目录 | pass |
 | [西柚洞察 · 亚马逊运营数据](../connectors/xydc-amazon-data.json) | ASIN 商品 / 关键词 / 广告流量 / 类目研究 | 西柚洞察 | bearer | 公共目录 | pass |
