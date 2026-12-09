@@ -7599,6 +7599,73 @@
     },
     {
       "schemaVersion": 1,
+      "id": "web-router",
+      "name": "WebRouter·网络搜索",
+      "vendor": "WebRouter",
+      "icon": "🧭",
+      "category": "调研分析",
+      "summary": "免密网页搜索 / 网页正文抽取 / 多搜索后端统一接口",
+      "description": "通过 WebRouter 公开的 webrouter Python 包（PyPI）启动本地 stdio MCP Server，为网页搜索和网页正文抽取提供统一接口。无需 API Key 即可使用免密后端完成搜索与抽取；需要本机安装 uv/uvx。若用户自行在本机环境变量或 .env 文件中配置了服务商 API Key，WebRouter 会启用对应后端及问答、深度调研等付费工具，相关调用由该服务商按其规则计费。请仅提交可公开的检索词与网页地址。",
+      "tags": [
+        "WebRouter",
+        "网页搜索",
+        "网页抓取",
+        "免密",
+        "Python",
+        "stdio",
+        "官方 MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://github.com/Nimbleway/webrouter",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "web-router",
+          "serverName": "web-router",
+          "command": "uvx",
+          "args": [
+            "--from",
+            "webrouter[mcp]",
+            "web-router-mcp"
+          ],
+          "transport": "stdio"
+        }
+      ],
+      "promptVariables": [
+        {
+          "name": "topic",
+          "label": "调研主题",
+          "default": "Model Context Protocol",
+          "placeholder": "例如：Model Context Protocol",
+          "required": true
+        },
+        {
+          "name": "url",
+          "label": "网页地址",
+          "default": "https://modelcontextprotocol.io",
+          "placeholder": "例如：https://modelcontextprotocol.io",
+          "required": true
+        }
+      ],
+      "prompts": [
+        {
+          "title": "搜索最新资料",
+          "text": "用 WebRouter 搜索「{{topic}}」的最新资料，优先采用官方网站和一手来源，并列出来源链接",
+          "server": "web-router"
+        },
+        {
+          "title": "提取网页要点",
+          "text": "用 WebRouter 读取这个网页的正文与关键事实，区分原文信息与推断：{{url}}",
+          "server": "web-router"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "wecom",
       "name": "企业微信（社区）",
       "vendor": "社区连接器",
