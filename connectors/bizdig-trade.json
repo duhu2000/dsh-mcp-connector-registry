@@ -5,9 +5,9 @@
   "vendor": "DES-Hy",
   "icon": "https://des-hy.com/icon.svg",
   "category": "调研分析",
-  "summary": "HS 编码匹配 / 出口市场筛选 / 贸易趋势 / 双边进口额 / 产业集群",
-  "description": "中国外贸出口分析的数据底座，6 个只读工具：产品关键词匹配 HS 编码；按 GDP 等宏观指标筛选候选出口市场；目标国自华进口的季度趋势与年化增长率；目标国自华年度进口额；国内产业集群城市；对 Agent 结论做交叉验证。数据来自 UN Comtrade 官方统计与世界银行 WDI，年度数据有 12–18 个月发布滞后。全部工具只读，不写入或修改任何外部数据，不含大模型调用。费用：每个 API Key 每日 20 次免费调用，超出后当日返回降级结果，UTC 0 点重置；目前不提供付费档。服务开源（Apache-2.0），可自行部署并自定额度：https://github.com/alonexun/bizdig-trade",
-  "tags": ["外贸", "出口", "HS编码", "贸易数据", "UN Comtrade", "产业集群", "出海"],
+  "summary": "HS 编码匹配 / 出口市场筛选 / 贸易趋势 / 双边进口额 / 产业集群排名 / 欧盟碳关税 / 出口市场报告",
+  "description": "中国外贸出口分析的数据底座，9 个只读工具：产品关键词匹配 HS 编码；按章节浏览中国税则品名；按 GDP 等宏观指标筛选候选出口市场；目标国自华进口的季度趋势与年化增长率；目标国自华年度进口额；国内各行业的产业园城市排名；欧盟碳关税成本测算；出口市场报告（含图表数据与 HTML 报告）；对 Agent 结论做交叉验证。数据来自 UN Comtrade 官方统计与世界银行 WDI，年度数据有 12–18 个月发布滞后，逐工具口径见 https://github.com/alonexun/bizdig-trade/blob/main/docs/DATA_SOURCES.md 。全部工具只读（readOnlyHint=true），不写入或修改任何外部数据，不含大模型调用。运营主体：德斯氢能科技(苏州)有限公司；服务条款 https://des-hy.com/terms ，隐私说明 https://des-hy.com/privacy 。费用：每个 API Key 每日 20 次免费调用；平台已存有的数据免费查询，查询尚未入库的贸易数据时每次消耗 1 次拉取额度（每日 3 次），超出后当日返回降级结果，UTC 0 点重置；目前不提供付费档。服务开源（Apache-2.0），可自行部署并自定额度：https://github.com/alonexun/bizdig-trade",
+  "tags": ["外贸", "出口", "HS编码", "贸易数据", "UN Comtrade", "产业集群", "碳关税", "出海"],
   "published": true,
   "featured": false,
   "homepage": "https://des-hy.com/signup",
@@ -17,7 +17,7 @@
     "apiKeyHeader": "x-api-key",
     "credentialName": "API Key",
     "credentialPlaceholder": "bt_xxxxxxxxxxxxxxxx",
-    "credentialDescription": "API Key 仅保存在你的 DSH 本机。每个 Key 每日 20 次免费工具调用，超出后当日降级，UTC 0 点重置。",
+    "credentialDescription": "API Key 仅保存在你的 DSH 本机。每个 Key 每日 20 次免费工具调用、3 次贸易数据拉取（已入库的数据不限），超出后当日降级，UTC 0 点重置。",
     "credentialHelpLabel": "自助申请 API Key",
     "credentialHelpUrl": "https://des-hy.com/signup"
   },
@@ -53,6 +53,16 @@
     {
       "title": "产业集群",
       "text": "锂电池的产业集群在哪些城市",
+      "server": "main"
+    },
+    {
+      "title": "欧盟碳关税",
+      "text": "钢材出口德国要交多少碳关税？",
+      "server": "main"
+    },
+    {
+      "title": "出口市场报告",
+      "text": "帮我生成锂电池出口德国的市场报告",
       "server": "main"
     }
   ]
