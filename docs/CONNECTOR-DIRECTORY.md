@@ -41,7 +41,7 @@
 
 ## 调研分析
 
-共 58 个连接器。
+共 59 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -53,6 +53,7 @@
 | [博查搜索](../connectors/bocha-search.json) | 网页搜索 / AI 搜索 / 内容检索 | 社区连接器 | api-key | 公共目录 | unverified |
 | [Consensus](../connectors/consensus.json) | 同行评审论文检索 / 证据梳理 / 引用来源 | Consensus | oauth2-pkce | 公共目录 | unverified |
 | [克而瑞·深度智联地产数据](../connectors/cric-deeplink-real-estate.json) | 地产问数 / 城市对比 / 行业知识 | 克而瑞 / 深度智联 | bearer | 公共目录 | pass |
+| [DEPLOY·实体 AI 注册库](../connectors/deploy.json) | 机器人与自动驾驶注册库 / 价格与部署 / 事故与法规 / 带来源 | DEPLOY | none | 公共目录 | unverified |
 | [EIA 美国能源数据](../connectors/eia-us-energy-data.json) | 电力 / 石油 / 天然气 / 煤炭 / 能源预测 | cyanheads（独立社区项目） | none | 公共目录 | pass |
 | [EUR-Lex 欧盟法律开放数据](../connectors/eur-lex-eu-law.json) | 欧盟立法 / CJEU 判例 / 条约 / CELEX 与 EuroVoc | cyanheads（独立社区项目） | none | 公共目录 | pass |
 | [EveryInfra 万有引擎 · 公开数据与搜索](../connectors/everyinfra-public-data.json) | 电商与社媒公开数据 / 网页搜索 / 内容提取 | EveryInfra 万有引擎 | bearer | 公共目录 | pass |
