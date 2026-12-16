@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "parallel-mcp",
+  "name": "Parallel MCP · 网络搜索",
+  "vendor": "Parallel",
+  "icon": "🔎",
+  "category": "调研分析",
+  "summary": "免费搜索网页、图片和地点 / Free web, image and place search",
+  "description": "用 Parallel 搜索和读取网页、查证说法，还能检索部分专题数据库。图片和地点搜索仅支持 fast 模式。无需登录或 API Key，免费使用有频率限制。遇到限流请稍后重试，不会自动切换到付费服务。Parallel 会收到查询内容和网址，请只提交公开信息。\n\nSearch and read web pages, check claims against sources or query selected databases. Image and place searches use fast mode only. Access is free and rate-limited. No account or API key is required. If you hit a limit, try again later. There’s no paid fallback. Parallel receives your queries and URLs, so share only public information.",
+  "tags": [
+    "Parallel",
+    "Parallel.ai",
+    "网页搜索",
+    "网页提取",
+    "图片搜索",
+    "地点搜索",
+    "免登录",
+    "web search",
+    "web fetch",
+    "image search"
+  ],
+  "published": true,
+  "featured": false,
+  "homepage": "https://docs.parallel.ai/integrations/mcp/quickstart",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "none"
+  },
+  "servers": [
+    {
+      "serverKey": "parallel-mcp",
+      "url": "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch,web_decisions,image_search,find_verticals,search_vertical",
+      "serverName": "parallel-mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "title": "核实博物馆开放时间和票价",
+      "text": "华盛顿的史密森尼国家自然历史博物馆几点开门、几点闭馆？用 Parallel 查找并阅读官方参观指南，再用 web_decisions 判断普通入馆是否免费。附上官网链接。",
+      "server": "parallel-mcp"
+    },
+    {
+      "title": "Check museum hours and admission",
+      "text": "What are the opening hours of the Smithsonian National Museum of Natural History in Washington, DC? Use Parallel to find and read its visitor guide, then use web_decisions to check whether general admission is free. Link to the guide.",
+      "server": "parallel-mcp"
+    },
+    {
+      "title": "查找附近的博物馆和外观照片",
+      "text": "用 Parallel 在华盛顿国家广场附近找一家博物馆，再找一张它的外观照片。地点和图片搜索都用 fast 模式。请给出馆名、地址和照片来源页链接。",
+      "server": "parallel-mcp"
+    },
+    {
+      "title": "Find a nearby museum and a photo",
+      "text": "Use Parallel to find a museum near the National Mall in Washington, DC. Find a photo of its exterior. Use fast mode for both place and image searches. Include the museum’s name, address and a link to the page with the photo.",
+      "server": "parallel-mcp"
+    }
+  ]
+}
