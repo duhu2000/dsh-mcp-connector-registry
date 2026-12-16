@@ -3048,6 +3048,55 @@
     },
     {
       "schemaVersion": 1,
+      "id": "health-vietnam",
+      "name": "Health Vietnam 医学健康与临床计算",
+      "vendor": "Health Vietnam（官方）",
+      "icon": "🏥",
+      "category": "调研分析",
+      "summary": "循证医学指南 / 临床计算器 / 知识图谱 / 检验单位换算",
+      "description": "连接 Health Vietnam 官方公开只读远程 MCP 服务（Streamable HTTP，免鉴权，CC BY 4.0 知识目录），提供 8 种实时语言（vi/en/zh/th/id/lo/km/my）循证医学文章检索、2 层医学知识图谱、临床计算方法学说明及 37 项无状态临床与营养指标计算（含 WHO 亚太 BMI/TDEE、CKD-EPI 2021 eGFR、FIB-4、HbA1c、血脂与血压，网页端共 16 个核心本地隐私计算器）。所有返回结果附带 canonical HTML 原文链接，仅作健康科普与信息参考，不用于医疗诊断；查询参数会发送至 healthvietnam.com，请勿输入可识别个人身份的健康隐私信息。",
+      "tags": [
+        "医疗健康",
+        "临床计算器",
+        "循证医学",
+        "知识图谱",
+        "WHO亚太标准",
+        "多语言",
+        "Health Vietnam"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://github.com/healthvietnam/healthvietnam.com",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "health-vietnam",
+          "url": "https://healthvietnam.com/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "检索中文循证健康指南",
+          "text": "使用 search_medical_guides 在 Health Vietnam 检索关于糖化血红蛋白 HbA1c 检测与血糖管理（lang=zh）的循证健康指南，汇总关键要点并保留官方 canonical HTML 来源链接，不做医疗诊断。",
+          "server": "main"
+        },
+        {
+          "title": "计算 WHO 亚太 BMI 与基础代谢",
+          "text": "使用 calculate_health_metric 调用 bmi 工具（weightKg=68, heightCm=170, lang=zh），并结合 get_clinical_methodology 说明 WHO 亚太阈值标准及公式来源，仅作健康信息参考。",
+          "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "huayu-legal",
       "name": "元典法律数据",
       "vendor": "华宇元典",
