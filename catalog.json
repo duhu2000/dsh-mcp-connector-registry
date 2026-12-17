@@ -8482,6 +8482,81 @@
     },
     {
       "schemaVersion": 1,
+      "id": "yuanxi",
+      "name": "元系 OriginLink",
+      "vendor": "元系 OriginLink",
+      "icon": "https://www.originlink.top/assets/logo-mark.png",
+      "category": "办公协作",
+      "summary": "个人项目记忆与 AI 协作工作空间：在授权范围内读取项目上下文、回传成果、沉淀资料。",
+      "description": "元系 OriginLink 是个人项目记忆与 AI 协作工作空间，让 AI 延续工作，并将成果沉淀回项目。通过官方远程 MCP 服务（Streamable HTTP，https://api.originlink.top/mcp）在用户授权的项目范围内提供：读取项目背景/进展/决策与资料、读取任务上下文、回传任务进展与成果、把 AI 对话整理为资料。只读能力在授权项目白名单内即可用；写入默认关闭（write_scope=none），须在元系 App「设置 → 外部 AI 连接」中为该连接显式开启写权限与对应协作权限，所有回传先进入待核对，人工确认后才成为正式数据，不直接修改正式记录。鉴权使用元系 App 创建连接时签发的访问令牌（yxm_ 开头），令牌仅保存在用户本机 DSH，不进入目录或仓库；无凭据访问端点返回 HTTP 401 属预期。连接器本身不单独收费，元系应用的功能、订阅与额度以应用内说明为准。官网：https://www.originlink.top；使用入口：https://app.originlink.top；MCP 接入与取令牌说明：https://www.originlink.top/dsh.html；隐私政策：https://mindyzhu.github.io/Originlink-iOS/privacy.html；服务条款：https://mindyzhu.github.io/Originlink-iOS/terms.html。",
+      "tags": [
+        "元系",
+        "OriginLink",
+        "项目上下文",
+        "个人知识库",
+        "任务协作",
+        "成果回传",
+        "资料沉淀",
+        "对话整理",
+        "MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://www.originlink.top",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "元系访问令牌",
+        "credentialPlaceholder": "请输入 yxm_ 开头的元系访问令牌（无需添加 Bearer 前缀）",
+        "credentialDescription": "在元系 App「设置 → 外部 AI 连接 → 添加连接」创建连接、选择授权项目并复制令牌。令牌仅保存在 DSH 本机；读取范围限于该连接的项目白名单，写入默认关闭。",
+        "credentialHelpLabel": "查看接入说明与取令牌步骤",
+        "credentialHelpUrl": "https://www.originlink.top/dsh.html"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "yuanxi",
+          "url": "https://api.originlink.top/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "promptVariables": [
+        {
+          "name": "project",
+          "label": "项目名称",
+          "placeholder": "例如：我的项目",
+          "required": true
+        },
+        {
+          "name": "topic",
+          "label": "检索主题",
+          "placeholder": "例如：发布计划",
+          "required": true
+        }
+      ],
+      "prompts": [
+        {
+          "title": "列出已授权项目",
+          "text": "使用元系 MCP 列出我当前连接已授权的项目，并简要说明每个项目的最新进展；只读，不要修改任何数据。",
+          "server": "main"
+        },
+        {
+          "title": "读取项目上下文",
+          "text": "使用元系 MCP 读取项目「{{project}}」的背景、最新进展、关键决策与下一步；只读，不要修改任何数据。",
+          "server": "main"
+        },
+        {
+          "title": "搜索我的资料",
+          "text": "使用元系 MCP 在我的资料库里搜索「{{topic}}」，列出匹配素材的标题与摘要；只读，不要修改数据。",
+          "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "zerone-private-equity",
       "name": "执中",
       "vendor": "执中 ZERONE",
