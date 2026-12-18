@@ -207,10 +207,11 @@
 
 ## 其他
 
-共 2 个连接器。
+共 3 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
 | [FlyBest·AI 订酒店](../connectors/flybest-hotels.json) | 全球酒店实时房价 / 顾问礼遇对比 / 一次性付款页下单 / 订单查询与取消 | FlyBest | oauth2-pkce | 公共目录 | unverified |
+| [NecroMCP](../connectors/necrodancer-mcp.json) | 《节奏地牢》/ Synchrony 本地单人 stdio MCP 桥 | JagYayu | none | 公共目录 | unverified |
 | [QVerisMCP](../connectors/qveris-capability-network.json) | 10,000+ 实时能力发现 / 检查 / 审计 / 调用 | QVeris | bearer | 公共目录 | unverified |
 
