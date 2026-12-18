@@ -41,7 +41,7 @@
 
 ## 调研分析
 
-共 58 个连接器。
+共 59 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -65,6 +65,7 @@
 | [GeneBe · 基因与变异研究](../connectors/genebe-public-genetics.json) | 公开基因与变异注释 / 坐标转换 / 非商业科研 | GeneBe | none | 公共目录 | pass |
 | [Google Analytics](../connectors/google-analytics.json) | GA4 属性 / 报表 / 实时数据 / 漏斗与转化分析 | Google Analytics | api-key | 公共目录 | partial |
 | [Google 地图（HasData）](../connectors/google-maps.json) | 地点搜索 / 评论 / 图片 / 商户与周边信息 | HasData 社区网关 | api-key | 公共目录 | unverified |
+| [Health Vietnam 医学健康与临床计算](../connectors/health-vietnam.json) | 循证医学指南 / 临床计算器 / 知识图谱 / 检验单位换算 | Health Vietnam（官方） | none | 公共目录 | unverified |
 | [IBGE 巴西公共统计](../connectors/ibge-br-public-data.json) | 人口普查 / 行政区划 / 经济社会指标 / 地理边界 | Sidney Bissoli（独立社区项目） | none | 公共目录 | pass |
 | [ILOSTAT 全球劳工统计](../connectors/ilostat-labour-statistics.json) | 就业 / 失业 / 工资工时 / 劳动参与率 / 跨国比较 | Sidney Bissoli（独立社区项目） | none | 公共目录 | pass |
 | [IMF 全球宏观经济统计](../connectors/imf-macroeconomic-statistics.json) | WEO / 国际收支 / CPI / 汇率 / 190 国宏观数据 | cyanheads（独立社区项目） | none | 公共目录 | pass |
