@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "necrodancer-mcp",
+  "name": "NecroMCP",
+  "vendor": "JagYayu",
+  "icon": "🎮",
+  "category": "其他",
+  "summary": "《节奏地牢》/ Synchrony 本地单人 stdio MCP 桥",
+  "description": "通过本地 stdio 连接《Crypt of the NecroDancer》/ Synchrony 的实验性单人桥。需要 Windows、Python 3.11+、uv，以及在游戏中安装并启用 NecroMCP 模组，并显式允许游戏使用 system.file.Storage。提供 14 个工具：读取本地单人局状态、9×9 可见视野、背包与部分设置；暂停/恢复、逐拍普通输入、最多 8 步的可见地面寻路、使用炸弹，以及写入三个白名单设置。不会直接修改位置/血量/敌人；需手动从大厅开局；仅限本地单人，不保证多人或回放安全。",
+  "tags": [
+    "节奏地牢",
+    "Crypt of the NecroDancer",
+    "Synchrony",
+    "MCP",
+    "stdio",
+    "游戏",
+    "本地单人"
+  ],
+  "published": true,
+  "featured": false,
+  "homepage": "https://github.com/JagYayu/necrodancer-mcp#readme",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "none"
+  },
+  "servers": [
+    {
+      "serverKey": "main",
+      "serverName": "necrodancer-mcp",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/JagYayu/necrodancer-mcp.git@v0.2.0",
+        "necrodancer-mcp"
+      ],
+      "transport": "stdio"
+    }
+  ],
+  "prompts": [
+    {
+      "title": "先只读当前游戏状态",
+      "text": "请调用 necrodancer_get_state，用中文告诉我当前是否在《节奏地牢》的本地单人局内。不要发送游戏输入或修改设置。",
+      "server": "main"
+    }
+  ]
+}
