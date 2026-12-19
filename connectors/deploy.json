@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "deploy",
+  "name": "DEPLOY·实体 AI 注册库",
+  "vendor": "DEPLOY",
+  "icon": "🤖",
+  "category": "调研分析",
+  "summary": "机器人与自动驾驶注册库 / 价格与部署 / 事故与法规 / 带来源",
+  "description": "接入 DEPLOY 官方远程 MCP（registry.deploy.report），查询实体 AI 注册库：机器人、人形机器人、无人机和自动驾驶车辆，以及它们的制造商、部署地点、事故、融资、价格和法规。每条事实都附有来源链接和证据等级（verified 为一手来源核实，reported 为自动代理对照已抓取来源核对，claimed 为公司自述）；注册库没有的事实会直接说明，不做推测。公开层无需登录或 API Key，默认工具均为只读。submit_evidence 用于提交带来源的更正建议，会先自动核对来源再发布；订阅提醒和账户类工具需要 DEPLOY 账户，不属于本卡片的匿名使用范围。数据以英文为主。",
+  "tags": [
+    "DEPLOY",
+    "机器人",
+    "人形机器人",
+    "自动驾驶",
+    "无人机",
+    "实体 AI",
+    "行业数据",
+    "官方 MCP"
+  ],
+  "published": true,
+  "featured": false,
+  "homepage": "https://registry.deploy.report/connect",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "none"
+  },
+  "servers": [
+    {
+      "serverKey": "main",
+      "serverName": "deploy",
+      "url": "https://registry.deploy.report/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "promptVariables": [
+    {
+      "name": "model",
+      "label": "机型或公司",
+      "default": "Unitree G1",
+      "placeholder": "例如：Unitree G1",
+      "required": true
+    },
+    {
+      "name": "compareWith",
+      "label": "对比对象",
+      "default": "Tesla Optimus",
+      "placeholder": "例如：Tesla Optimus",
+      "required": true
+    }
+  ],
+  "prompts": [
+    {
+      "title": "查询价格与来源",
+      "text": "用 DEPLOY 查询 {{model}} 的售价，说明价格的证据等级（verified、reported 或 claimed）并列出来源链接",
+      "server": "main"
+    },
+    {
+      "title": "查询部署地点",
+      "text": "用 DEPLOY 查询 {{model}} 目前在哪些地点部署，按状态列出部署记录和来源",
+      "server": "main"
+    },
+    {
+      "title": "对比两款机型",
+      "text": "用 DEPLOY 对比 {{model}} 和 {{compareWith}} 的形态、成熟阶段、价格、部署数量和事故数量，并给出每项的来源链接",
+      "server": "main"
+    }
+  ]
+}
