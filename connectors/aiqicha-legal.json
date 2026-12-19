@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "aiqicha-legal",
+  "name": "爱企查·法律专家",
+  "vendor": "爱企查",
+  "icon": "https://zhengxin-pub.cdn.bcebos.com/icon/aqc_legal.svg",
+  "category": "法律合规",
+  "summary": "法条与法规检索 / 案例检索 / 案情分析 / 法律文书 / 引用核验",
+  "description": "接入爱企查官方远程 MCP Server（法律数据），检索法律法规与具体法条、裁判文书与指导性案例，按案情描述生成案情分析、证据清单、诉讼策略和起诉状、答辩状等法律文书草稿，并核验文本中引用的案号、法规和法条是否真实存在。通过 OAuth 2.1 + PKCE 授权，使用爱企查账号登录；可用工具、调用额度和计费以爱企查智能体平台当前规则为准。生成内容仅供参考，不构成法律意见，重要事项请由执业律师核验。",
+  "tags": ["爱企查", "法律数据", "法条检索", "案例检索", "法律文书", "案情分析", "OAuth", "官方 MCP"],
+  "published": true,
+  "featured": false,
+  "homepage": "https://agent.aiqicha.com/",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "oauth2-pkce",
+    "issuer": "https://agent.aiqicha.com",
+    "scope": "mcp",
+    "clientName": "DeepSeek Harness - 爱企查 MCP",
+    "tokenEndpointAuthMethod": "none",
+    "grantSharing": "connector"
+  },
+  "servers": [
+    {
+      "serverKey": "aiqicha-legal",
+      "serverName": "aiqicha-legal",
+      "url": "https://agent.aiqicha.com/mcp/aqc-legal",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "title": "检索法条并逐字引用",
+      "text": "使用爱企查 MCP 检索“劳动者被拖欠加班费怎么办”相关的法条，列出法规名称、条号和条文原文，说明各条的适用条件，并用核验工具确认所引法条真实存在",
+      "server": "aiqicha-legal"
+    },
+    {
+      "title": "类案检索与裁判观点归纳",
+      "text": "使用爱企查 MCP 按“买卖合同逾期交货违约金过高请求调减”检索类案，优先指导性案例和高级法院案例，归纳法院观点、判决结果和引用法条，并附案号以便核对",
+      "server": "aiqicha-legal"
+    },
+    {
+      "title": "案情分析与证据清单",
+      "text": "使用爱企查 MCP 根据以下案情生成案情分析和证据清单，列出关键事实与时间线、请求与抗辩路径、证据链完整性和补证建议，并提示对方可能的质证方向：【在此粘贴案情描述】",
+      "server": "aiqicha-legal"
+    }
+  ]
+}

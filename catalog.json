@@ -102,6 +102,186 @@
     },
     {
       "schemaVersion": 1,
+      "id": "aiqicha-business",
+      "name": "爱企查·企业工商",
+      "vendor": "爱企查",
+      "icon": "https://zhengxin-pub.cdn.bcebos.com/icon/aqc_business.svg",
+      "category": "企业数据",
+      "summary": "企业工商登记 / 股东与对外投资 / 司法风险 / 知识产权 / 招投标",
+      "description": "接入爱企查官方远程 MCP Server（企业工商），按企业名称检索企业，并查询工商登记、股东与实际控制人、对外投资、变更记录、行政许可与处罚、经营异常、司法文书与执行、股权冻结与出质、专利商标著作权、招投标等公开数据。部分工具支持以企业名称加人员姓名查询该人员的关联企业与司法风险。通过 OAuth 2.1 + PKCE 授权，使用爱企查账号登录；可用工具、调用额度和计费以爱企查智能体平台当前规则为准，查询结果来自公开数据，不能替代对原始信息源和专业意见的核查。",
+      "tags": [
+        "爱企查",
+        "企业工商",
+        "企业查询",
+        "股东",
+        "司法风险",
+        "知识产权",
+        "OAuth",
+        "官方 MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://agent.aiqicha.com/",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://agent.aiqicha.com",
+        "scope": "mcp",
+        "clientName": "DeepSeek Harness - 爱企查 MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "aiqicha-business",
+          "serverName": "aiqicha-business",
+          "url": "https://agent.aiqicha.com/mcp/aqc-all",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "企业股权与实控人梳理",
+          "text": "使用爱企查 MCP 查询“阿里巴巴（中国）网络技术有限公司”的最新股东、疑似实际控制人和对外投资，按持股比例列出主要股东，说明股权穿透路径，并标注每项数据的口径与公示日期",
+          "server": "aiqicha-business"
+        },
+        {
+          "title": "合作方司法风险核查",
+          "text": "使用爱企查 MCP 核查“某某科技有限公司”的失信被执行、被执行、限制高消费、行政处罚、经营异常和严重违法记录，分别列出条数、最近一条的日期与案号，再给出是否建议继续合作的风险提示，并区分事实与你的推断",
+          "server": "aiqicha-business"
+        },
+        {
+          "title": "供应链与客户画像",
+          "text": "使用爱企查 MCP 查询“某某科技有限公司”的客户、供应商和近期招投标记录，归纳主要上下游单位、合作频次和近一年项目趋势，并说明这些关系来自公开招投标与裁判文书数据",
+          "server": "aiqicha-business"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "aiqicha-legal",
+      "name": "爱企查·法律专家",
+      "vendor": "爱企查",
+      "icon": "https://zhengxin-pub.cdn.bcebos.com/icon/aqc_legal.svg",
+      "category": "法律合规",
+      "summary": "法条与法规检索 / 案例检索 / 案情分析 / 法律文书 / 引用核验",
+      "description": "接入爱企查官方远程 MCP Server（法律数据），检索法律法规与具体法条、裁判文书与指导性案例，按案情描述生成案情分析、证据清单、诉讼策略和起诉状、答辩状等法律文书草稿，并核验文本中引用的案号、法规和法条是否真实存在。通过 OAuth 2.1 + PKCE 授权，使用爱企查账号登录；可用工具、调用额度和计费以爱企查智能体平台当前规则为准。生成内容仅供参考，不构成法律意见，重要事项请由执业律师核验。",
+      "tags": [
+        "爱企查",
+        "法律数据",
+        "法条检索",
+        "案例检索",
+        "法律文书",
+        "案情分析",
+        "OAuth",
+        "官方 MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://agent.aiqicha.com/",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://agent.aiqicha.com",
+        "scope": "mcp",
+        "clientName": "DeepSeek Harness - 爱企查 MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "aiqicha-legal",
+          "serverName": "aiqicha-legal",
+          "url": "https://agent.aiqicha.com/mcp/aqc-legal",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "检索法条并逐字引用",
+          "text": "使用爱企查 MCP 检索“劳动者被拖欠加班费怎么办”相关的法条，列出法规名称、条号和条文原文，说明各条的适用条件，并用核验工具确认所引法条真实存在",
+          "server": "aiqicha-legal"
+        },
+        {
+          "title": "类案检索与裁判观点归纳",
+          "text": "使用爱企查 MCP 按“买卖合同逾期交货违约金过高请求调减”检索类案，优先指导性案例和高级法院案例，归纳法院观点、判决结果和引用法条，并附案号以便核对",
+          "server": "aiqicha-legal"
+        },
+        {
+          "title": "案情分析与证据清单",
+          "text": "使用爱企查 MCP 根据以下案情生成案情分析和证据清单，列出关键事实与时间线、请求与抗辩路径、证据链完整性和补证建议，并提示对方可能的质证方向：【在此粘贴案情描述】",
+          "server": "aiqicha-legal"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "aiqicha-tender",
+      "name": "爱企查·招投标",
+      "vendor": "爱企查",
+      "icon": "https://zhengxin-pub.cdn.bcebos.com/icon/aqc_tender.svg",
+      "category": "企业数据",
+      "summary": "招标与中标公告检索 / 采购意向 / 拟在建项目 / 公告详情 / 企业招投标记录",
+      "description": "接入爱企查官方远程 MCP Server（招投标），按关键词和筛选条件检索招标、中标、采购意向与拟在建标讯，查看公告详情与原文，并按企业名称查询该企业的招投标公告（按时间倒序）。通过 OAuth 2.1 + PKCE 授权，使用爱企查账号登录；可用工具、调用额度和计费以爱企查智能体平台当前规则为准，查询结果来自公开数据，不能替代对原始公告和专业意见的核查。",
+      "tags": [
+        "爱企查",
+        "招投标",
+        "招标公告",
+        "中标公告",
+        "采购意向",
+        "标讯",
+        "OAuth",
+        "官方 MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://agent.aiqicha.com/",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://agent.aiqicha.com",
+        "scope": "mcp",
+        "clientName": "DeepSeek Harness - 爱企查 MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "aiqicha-tender",
+          "serverName": "aiqicha-tender",
+          "url": "https://agent.aiqicha.com/mcp/aqc-tender",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "检索近期招标公告",
+          "text": "使用爱企查 MCP 检索与“智慧园区”相关的最近招标公告，列出项目名称、采购单位、发布日期和公告类型，并说明检索时使用的筛选条件",
+          "server": "aiqicha-tender"
+        },
+        {
+          "title": "企业中标记录梳理",
+          "text": "使用爱企查 MCP 查询“某某科技有限公司”的招投标公告，按时间倒序列出近一年的中标项目、采购单位和公告日期，并区分公告中明确写出的信息与你的推断",
+          "server": "aiqicha-tender"
+        },
+        {
+          "title": "公告详情与关键信息提取",
+          "text": "使用爱企查 MCP 查看以下招投标公告的详情与原文，提取项目名称、采购单位、预算或中标金额、关键时间节点和资格要求，并标注每项信息在原文中的位置：【在此粘贴公告标题或编号】",
+          "server": "aiqicha-tender"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "akshare",
       "name": "AKShare",
       "vendor": "AKShare 社区",

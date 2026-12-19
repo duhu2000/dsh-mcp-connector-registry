@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "aiqicha-business",
+  "name": "爱企查·企业工商",
+  "vendor": "爱企查",
+  "icon": "https://zhengxin-pub.cdn.bcebos.com/icon/aqc_business.svg",
+  "category": "企业数据",
+  "summary": "企业工商登记 / 股东与对外投资 / 司法风险 / 知识产权 / 招投标",
+  "description": "接入爱企查官方远程 MCP Server（企业工商），按企业名称检索企业，并查询工商登记、股东与实际控制人、对外投资、变更记录、行政许可与处罚、经营异常、司法文书与执行、股权冻结与出质、专利商标著作权、招投标等公开数据。部分工具支持以企业名称加人员姓名查询该人员的关联企业与司法风险。通过 OAuth 2.1 + PKCE 授权，使用爱企查账号登录；可用工具、调用额度和计费以爱企查智能体平台当前规则为准，查询结果来自公开数据，不能替代对原始信息源和专业意见的核查。",
+  "tags": ["爱企查", "企业工商", "企业查询", "股东", "司法风险", "知识产权", "OAuth", "官方 MCP"],
+  "published": true,
+  "featured": false,
+  "homepage": "https://agent.aiqicha.com/",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "oauth2-pkce",
+    "issuer": "https://agent.aiqicha.com",
+    "scope": "mcp",
+    "clientName": "DeepSeek Harness - 爱企查 MCP",
+    "tokenEndpointAuthMethod": "none",
+    "grantSharing": "connector"
+  },
+  "servers": [
+    {
+      "serverKey": "aiqicha-business",
+      "serverName": "aiqicha-business",
+      "url": "https://agent.aiqicha.com/mcp/aqc-all",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "title": "企业股权与实控人梳理",
+      "text": "使用爱企查 MCP 查询“阿里巴巴（中国）网络技术有限公司”的最新股东、疑似实际控制人和对外投资，按持股比例列出主要股东，说明股权穿透路径，并标注每项数据的口径与公示日期",
+      "server": "aiqicha-business"
+    },
+    {
+      "title": "合作方司法风险核查",
+      "text": "使用爱企查 MCP 核查“某某科技有限公司”的失信被执行、被执行、限制高消费、行政处罚、经营异常和严重违法记录，分别列出条数、最近一条的日期与案号，再给出是否建议继续合作的风险提示，并区分事实与你的推断",
+      "server": "aiqicha-business"
+    },
+    {
+      "title": "供应链与客户画像",
+      "text": "使用爱企查 MCP 查询“某某科技有限公司”的客户、供应商和近期招投标记录，归纳主要上下游单位、合作频次和近一年项目趋势，并说明这些关系来自公开招投标与裁判文书数据",
+      "server": "aiqicha-business"
+    }
+  ]
+}

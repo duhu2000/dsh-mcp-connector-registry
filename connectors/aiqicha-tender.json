@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "aiqicha-tender",
+  "name": "爱企查·招投标",
+  "vendor": "爱企查",
+  "icon": "https://zhengxin-pub.cdn.bcebos.com/icon/aqc_tender.svg",
+  "category": "企业数据",
+  "summary": "招标与中标公告检索 / 采购意向 / 拟在建项目 / 公告详情 / 企业招投标记录",
+  "description": "接入爱企查官方远程 MCP Server（招投标），按关键词和筛选条件检索招标、中标、采购意向与拟在建标讯，查看公告详情与原文，并按企业名称查询该企业的招投标公告（按时间倒序）。通过 OAuth 2.1 + PKCE 授权，使用爱企查账号登录；可用工具、调用额度和计费以爱企查智能体平台当前规则为准，查询结果来自公开数据，不能替代对原始公告和专业意见的核查。",
+  "tags": ["爱企查", "招投标", "招标公告", "中标公告", "采购意向", "标讯", "OAuth", "官方 MCP"],
+  "published": true,
+  "featured": false,
+  "homepage": "https://agent.aiqicha.com/",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "oauth2-pkce",
+    "issuer": "https://agent.aiqicha.com",
+    "scope": "mcp",
+    "clientName": "DeepSeek Harness - 爱企查 MCP",
+    "tokenEndpointAuthMethod": "none",
+    "grantSharing": "connector"
+  },
+  "servers": [
+    {
+      "serverKey": "aiqicha-tender",
+      "serverName": "aiqicha-tender",
+      "url": "https://agent.aiqicha.com/mcp/aqc-tender",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "title": "检索近期招标公告",
+      "text": "使用爱企查 MCP 检索与“智慧园区”相关的最近招标公告，列出项目名称、采购单位、发布日期和公告类型，并说明检索时使用的筛选条件",
+      "server": "aiqicha-tender"
+    },
+    {
+      "title": "企业中标记录梳理",
+      "text": "使用爱企查 MCP 查询“某某科技有限公司”的招投标公告，按时间倒序列出近一年的中标项目、采购单位和公告日期，并区分公告中明确写出的信息与你的推断",
+      "server": "aiqicha-tender"
+    },
+    {
+      "title": "公告详情与关键信息提取",
+      "text": "使用爱企查 MCP 查看以下招投标公告的详情与原文，提取项目名称、采购单位、预算或中标金额、关键时间节点和资格要求，并标注每项信息在原文中的位置：【在此粘贴公告标题或编号】",
+      "server": "aiqicha-tender"
+    }
+  ]
+}
