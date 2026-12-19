@@ -1,0 +1,38 @@
+{
+    "schemaVersion":  1,
+    "id":  "vm-mcp-go",
+    "name":  "VM MCP（本地测试机）",
+    "vendor":  "zhiliaoya",
+    "icon":  "🖥️",
+    "category":  "开发工具",
+    "summary":  "本地测试机 SSH 运维：部署、验证、端口转发",
+    "description":  "通过 npx 启动本地 stdio Server，用 SSH 操作一台本地测试用 Linux 虚拟机：执行命令、读写文件、SFTP 上传下载、端口转发（local / remote / SOCKS5）。定位是编码完成后的本地预发布验证——把 web、小程序或 app 后端跑在测试机上，通过后再上云，线上服务不受影响。服务端是零依赖的 Go 静态二进制，首次运行自动从 GitHub Releases 下载对应平台版本。凭据方面：密码不落盘，仅在连接时弹原生对话框输入并缓存在内存；主机密钥首次记录后严格校验。工具会在测试机上执行任意命令并写入文件，请只连接测试环境，不要填入生产参数或密钥。使用前需自备 Linux 测试机（Ubuntu 24.04 / 26.04 验证过）：连接器只负责连接操作，不提供虚拟化环境，也不会自动创建主机；如需同时做安全验证，建议另备一台独立机器，不要与业务测试机混用。",
+    "tags":  [
+                 "SSH",
+                 "SFTP",
+                 "本地测试",
+                 "端口转发",
+                 "SOCKS5",
+                 "stdio",
+                 "零依赖"
+             ],
+    "published":  true,
+    "featured":  false,
+    "homepage":  "https://github.com/zhiliaoya/vm-mcp-go",
+    "probeStatus":  "unverified",
+    "auth":  {
+                 "mode":  "none"
+             },
+    "servers":  [
+                    {
+                        "serverKey":  "vm-mcp-go",
+                        "serverName":  "vm-mcp-go",
+                        "command":  "npx",
+                        "args":  [
+                                     "-y",
+                                     "vm-mcp-go@1.4.1"
+                                 ],
+                        "transport":  "stdio"
+                    }
+                ]
+}
