@@ -102,6 +102,56 @@
     },
     {
       "schemaVersion": 1,
+      "id": "akay-trade-offers",
+      "name": "Akay Trade Offers",
+      "vendor": "Akay Ireland Ltd",
+      "icon": "https://mcp.akay.ie/icon-512.png",
+      "category": "企业数据",
+      "summary": "B2B烈酒/葡萄酒/啤酒/快消品批发目录与整箱报价 | Wholesale FMCG & spirits trade pricing",
+      "description": "连接 Akay Ireland Ltd 公开只读远程 MCP 服务器 (https://mcp.akay.ie/mcp)，获取实时 B2B 批发报价、整箱价格、采购清单询价及报价单准备；无需登录，仅限贸易买家，酒类产品须年满 18 岁并确认贸易资格。Connects to Akay Ireland Ltd's public read-only remote MCP server for live B2B wholesale offers, case pricing, buying list pricing, and quote request preparation; no sign-in required; trade buyers only; alcohol requires legal age (18+) and trade confirmation.",
+      "tags": [
+        "Akay",
+        "B2B批发",
+        "FMCG",
+        "酒水贸易",
+        "免密",
+        "官方 MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://akay.ie/ai/",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "akay",
+          "serverName": "akay-trade-offers",
+          "url": "https://mcp.akay.ie/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "搜索在售批发报价 / Search Wholesale Offers",
+          "text": "Search Akay Trade Offers for live wholesale beer and spirits offers available for trade buyers."
+        },
+        {
+          "title": "查询产品整箱报价 / Price a Product by the Case",
+          "text": "Look up the live unit and case pricing tiers for a specific FMCG or beverage SKU in the Akay Trade Offers catalog."
+        },
+        {
+          "title": "列出产品分类 / List Product Categories",
+          "text": "List all available B2B wholesale product categories in Akay Trade Offers."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "akshare",
       "name": "AKShare",
       "vendor": "AKShare 社区",
