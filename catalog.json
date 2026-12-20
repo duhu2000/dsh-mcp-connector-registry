@@ -52,6 +52,56 @@
     },
     {
       "schemaVersion": 1,
+      "id": "agentrynku-gpw-data",
+      "name": "Agent Rynku · 波兰证券数据",
+      "vendor": "Agent Rynku / Krystian Gwizdała APPFRONT",
+      "icon": "🇵🇱",
+      "category": "金融投资",
+      "summary": "波兰上市公司 / 季度财报 / 财务比率 / 历史行情与分红",
+      "description": "连接 Agent Rynku 提供的波兰华沙证券交易所（GPW）上市公司数据，支持公司检索、季度财务指标、财务比率、报告日历、历史价格与分红查询。本卡片使用免账号、免 Key 的公共入口，受服务限流约束；账号专属及付费功能不在本卡片范围内。提供方是波兰独立服务商，并非 GPW 官方产品。结果应保留来源、数据日期、单位和缺失项；数据可能延迟或不完整，不将缺失数据视为零。实际发现 6 个公共工具，单次公司名称检索验收通过，其余 5 个工具尚未逐项验收。服务条款禁止转售、再分发及系统性批量复制数据；本卡片仅提供直连接入配置，不授予数据再分发权。",
+      "tags": [
+        "波兰",
+        "GPW",
+        "海外数据",
+        "上市公司",
+        "季度财报",
+        "分红",
+        "免费公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://agentrynku.pl/docs",
+      "probeStatus": "pass",
+      "probeCheckedAt": 1795317566091,
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "agentrynku",
+          "serverName": "agentrynku",
+          "transport": "streamable-http",
+          "url": "https://agentrynku.pl/api/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查找 KGHM 上市公司",
+          "server": "agentrynku",
+          "text": "在波兰 GPW 公共数据中查找 KGHM，最多返回 3 条匹配，列出公司名称、标准证券代码、ISIN 和来源链接；说明是否存在同名或截断结果，不追加行情或财报查询。"
+        },
+        {
+          "title": "查看 KGHM 最新季度财报",
+          "server": "agentrynku",
+          "text": "先用免费公司检索工具确认 KGHM 的标准证券代码，再查询最新可用季度财务指标。用中文说明报告期、币种、单位、来源和缺失项；只使用免账号公共工具，不调用预测、账户或付费功能，不批量下载。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "akshare",
       "name": "AKShare",
       "vendor": "AKShare 社区",
@@ -136,6 +186,107 @@
           "transport": "stdio"
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "aquaview-ocean-environment",
+      "name": "AQUAVIEW · 海洋与环境数据",
+      "vendor": "AQUAVIEW",
+      "icon": "🌊",
+      "category": "调研分析",
+      "summary": "海洋环境数据目录 / 时空检索 / 数据来源与观测数据发现",
+      "description": "连接 AQUAVIEW 官方托管 MCP，检索海洋、大气与环境数据目录，按地区、时间和来源筛选数据集，查看元数据、许可及可用数据源，辅助科研与环境研究。公共目录入口免账号、免 Key；部分数据访问和账号功能可能需要权限或消耗额度，以厂商规则为准。实际发现 6 个工具，指定区域与时间的目录检索已通过运行验收，其余 5 个工具、观测值获取及文件下载尚未验收。目录匹配不等于实测数据完整覆盖；保留来源、时间、单位和数据许可，模型检测结果不作为已证实事件或责任认定。商业用途需厂商授权，第三方数据使用与再分发遵循各来源许可证。",
+      "tags": [
+        "AQUAVIEW",
+        "海外数据",
+        "海洋",
+        "环境",
+        "大气",
+        "STAC",
+        "数据目录",
+        "免Key公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://aquaview.org/mcp-overview",
+      "probeStatus": "pass",
+      "probeCheckedAt": 1795617554319,
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "aquaview",
+          "transport": "streamable-http",
+          "url": "https://mcp.aquaview.org/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "寻找夏威夷周边环境数据",
+          "text": "检索 2025 年、夏威夷周边西经 161—154 度和北纬 18—23 度矩形范围的数据目录，最多返回 3 条。列出名称、来源、日期、空间范围和许可证；仅查询元数据，不翻页或下载，不把目录条目或模型检测当作已证实的环境事件。",
+          "server": "main"
+        },
+        {
+          "title": "寻找加州近海观测数据源",
+          "text": "查找 2025 年 7 月、加州近海西经 125—120 度和北纬 34—38 度范围的海洋观测候选数据集，最多列出 3 条目录记录，并说明数据来源、时间覆盖、许可及缺失信息。只检索目录，不获取观测数据或下载文件，不推断目录外的数据覆盖。",
+          "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "arca-life-sciences",
+      "name": "Arca · 生命科学与监管数据",
+      "vendor": "Arca Technologies, Inc.",
+      "icon": "🔬",
+      "category": "调研分析",
+      "summary": "FDA监管记录 / 临床试验 / 生物医学文献",
+      "description": "连接 Arca 官方免费公共 MCP，检索 FDA 监管记录、临床试验、安全信息与生物医学文献，并返回原始来源链接。免账号、免 Key，只读访问；每 IP 每分钟最多 120 次请求。实际发现 4 个工具，一次 FDA 数据完整性警告信检索已验收并返回 3 条记录，其余工具未逐项验收。检索结果为研究资料，需核对原始来源，不代表完整覆盖或医疗建议。使用遵循 Arca 服务条款及各原始来源许可；本卡片仅提供官方公共入口的客户端连接配置，不授予转售、再分发或品牌使用许可。",
+      "tags": [
+        "Arca",
+        "海外数据",
+        "生命科学",
+        "FDA",
+        "临床试验",
+        "文献",
+        "免费公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://www.arca.inc/mcp",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "arca-life-sciences",
+          "transport": "streamable-http",
+          "url": "https://app.arca.inc/api/public/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查找 FDA 数据完整性警告信",
+          "text": "使用 Arca 的 search_medical 检索 FDA warning letters data integrity，限定 fda_records 和 WARNING LETTER，最多返回 3 条。用中文列出标题、文件日期、发布日期与官方来源链接，不读取全文、不追加查询；结果仅作研究线索。",
+          "server": "main"
+        },
+        {
+          "title": "查看公开数据覆盖",
+          "text": "仅调用 Arca 的 list_datasets 一次，列出可检索的数据来源与记录类别，用中文说明覆盖范围及工具返回的限制；未提供更新时间时明确标注未知。",
+          "server": "main"
+        }
+      ],
+      "probeCheckedAt": 1795677485553
     },
     {
       "schemaVersion": 1,
@@ -327,6 +478,79 @@
               "description": "查看电商采集数据集的可用字段及稳定 itemIds 字段映射。"
             }
           ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "bcpmdata-pharma-research",
+      "name": "摩熵 · 医药研发数据",
+      "vendor": "摩熵数科",
+      "icon": "🧬",
+      "category": "调研分析",
+      "summary": "药物研发 / 临床试验 / 医药专利 / 医药监管",
+      "description": "通过摩熵数科官方 MCP 查询账号授权范围内的药物研发、临床试验、医药监管、文献与专利数据，适用于医药研发情报和行业研究。采用本机 SSE 兼容程序连接官方服务，需自行提供摩熵 API Key。具体工具、数据覆盖、额度、费用和使用许可以账号订阅及服务规则为准，仅限本人授权使用，不共享账号或转售、再分发数据。DSH 连接与 114 个工具发现已确认，已完成一次中国临床试验列表查询验收，其余工具未逐项验收；不用于个人诊断、处方或治疗建议。本卡片由 DSH 社区维护。",
+      "tags": [
+        "摩熵",
+        "摩熵数科",
+        "BCPM",
+        "国内数据服务商",
+        "医药研发",
+        "专利",
+        "API Key",
+        "SSE"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://open.bcpmdata.com/mcp",
+      "auth": {
+        "mode": "api-key",
+        "credentialName": "摩熵 API Key",
+        "credentialDescription": "在摩熵开放平台申请，实际权益和费用以账号为准。由本机兼容程序将 Key 注入官方服务的 apiKey Header，不需 Bearer 前缀。",
+        "credentialHelpLabel": "查看摩熵 MCP 接入指南",
+        "credentialFields": [
+          {
+            "key": "apiKey",
+            "label": "摩熵 API Key",
+            "placeholder": "请输入摩熵 API Key",
+            "required": true,
+            "secret": true
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "bcpmdata-server",
+          "serverName": "bcpmdata_pharma_research",
+          "transport": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "--registry=https://registry.npmjs.org",
+            "mcp-remote@0.16.7",
+            "https://openmcp.bcpmdata.com/general/sse",
+            "--transport",
+            "sse-only",
+            "--header",
+            "apiKey:${BCPMDATA_API_KEY}",
+            "--silent"
+          ],
+          "credentialBindings": {
+            "BCPMDATA_API_KEY": "apiKey"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询司美格鲁肽临床试验",
+          "server": "bcpmdata-server",
+          "text": "使用 GeneralV1_CnClinicalTrialList 查询司美格鲁肽在中国的临床试验，参数为 page=1、search.drug_name=司美格鲁肽。先确认账号权限和费用；收费或费用不明确时先取得本次调用授权。只请求第一页，默认最多10条，仅展示前3条登记号、药品名称和分期。药品名称不当作试验名称；试验名称、状态等未返回的字段及 NA 如实标为缺失。不重试、不翻页、不调用详情或下载。"
+        },
+        {
+          "title": "检索司美格鲁肽相关专利",
+          "server": "bcpmdata-server",
+          "text": "检索司美格鲁肽相关的医药专利，最多返回 3 条，列出标题、公开号、申请人、法律状态和数据时间。先核对工具能力、账号权限和费用；收费或费用不明确时先确认。不下载全文、不自动追加查询，不将检索结果表述为侵权或自由实施结论。"
         }
       ]
     },
@@ -1010,6 +1234,61 @@
     },
     {
       "schemaVersion": 1,
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "id": "cric-deeplink-real-estate",
+      "name": "克而瑞·深度智联地产数据",
+      "vendor": "克而瑞 / 深度智联",
+      "icon": "🏙️",
+      "category": "调研分析",
+      "summary": "地产问数 / 城市对比 / 行业知识",
+      "description": "运行验收通过：连接及工具发现已通过，2026-11-15 问数单次业务查询通过；问知及其他业务范围尚未验收。连接深度智联官方 MCP，查询克而瑞授权的不动产统计与行业知识。问数用于具体指标、排行和趋势，问知用于政策与行业研究；实际覆盖以账号权限和返回结果为准。需使用本人 API Key，按预付积分计费；正常查询返回无数据也可能扣费，重复查询会重复计费。结果请保留来源、时间和指标口径。本卡片由 DSH 社区维护，并非克而瑞或深度智联官方产品。",
+      "tags": [
+        "克而瑞",
+        "CRIC",
+        "深度智联",
+        "地产",
+        "城市研究",
+        "付费服务",
+        "国内数据"
+      ],
+      "homepage": "https://mcp.dichanai.com/docs",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "深度智联 API Key",
+        "credentialPlaceholder": "请输入完整 API Key，无需添加 Bearer 前缀",
+        "credentialDescription": "使用深度智联个人中心的完整 API Key，DSH 自动添加 Authorization: Bearer。密钥仅保存在本机；查询消耗账号积分，有效空结果也可能计费。",
+        "credentialHelpLabel": "查看官方 MCP 接入与计费说明",
+        "credentialHelpUrl": "https://mcp.dichanai.com/docs"
+      },
+      "servers": [
+        {
+          "serverKey": "cric-deeplink-real-estate",
+          "serverName": "cric_deeplink_real_estate",
+          "url": "https://mcp.dichanai.com/mcp-server",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看上海新房成交走势",
+          "text": "先确认本次查询的套餐权益与费用；如需消耗额度，取得用户授权后再执行。使用地产问数查询上海 2025 年各月新建商品住宅成交面积，保持同一统计口径；列出月份、数值、单位和来源，说明缺失月份。仅查询这一项指标，不自动重试或扩展到其他城市。",
+          "server": "cric-deeplink-real-estate"
+        },
+        {
+          "title": "了解长租公寓运营指标",
+          "text": "先确认本次查询的套餐权益与费用；如需消耗额度，取得用户授权后再执行。使用地产问知说明长租公寓的出租率通常如何定义和计算，整理适用范围及来源；使用默认快速模式，仅提出这一个问题，不自动追加查询。",
+          "server": "cric-deeplink-real-estate"
+        }
+      ],
+      "probeCheckedAt": 1794705907561
+    },
+    {
+      "schemaVersion": 1,
       "id": "datasinking",
       "name": "DataSinking",
       "vendor": "DataSinking",
@@ -1246,6 +1525,62 @@
     },
     {
       "schemaVersion": 1,
+      "id": "dzh-financial-data",
+      "name": "大智慧 · 金融数据",
+      "vendor": "大智慧",
+      "icon": "📈",
+      "category": "金融投资",
+      "summary": "股票 / 基金 / 期货行情与财务资讯",
+      "description": "连接大智慧官方 MCP，通过本人账号授权查询 A股、港股、美股、基金及期货数据，覆盖行情、财务报表、公告资讯、股东分红、资金流向、板块与技术指标。服务范围和调用额度以账号套餐为准；需核对交易所、币种、统计日期、行情时效及各子项错误。已确认连接和17个工具发现；大智慧（SH601519）单次公司简况业务查询运行验收通过，其余工具尚未验收。数据仅按服务协议及账号授权使用，不附带再分发权；查询结果不构成投资建议。",
+      "tags": [
+        "大智慧",
+        "证券数据",
+        "A股",
+        "港股",
+        "美股",
+        "基金",
+        "期货",
+        "OAuth",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://pay.dzh.com.cn/pay-mall/mcp",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://aiappgw.dzh.com.cn",
+        "scope": "",
+        "clientName": "DeepSeek Harness - DZH MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "dzh-mcp",
+          "serverName": "dzh-mcp",
+          "transport": "streamable-http",
+          "url": "https://mcpali.dzh.com.cn/pub/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "了解大智慧主营业务",
+          "server": "dzh-mcp",
+          "text": "查询大智慧（SH601519）的公司概况和主营业务，注明来源、数据日期以及未返回字段。先核对查询额度，只调用一次公司简况工具，不追加行情或其他查询。"
+        },
+        {
+          "title": "查看最近20个交易日走势",
+          "server": "dzh-mcp",
+          "text": "查看贵州茅台（SH600519）最近20个交易日的日K线，列出日期、开高低收及成交量，并注明复权方式、单位和缺失值。先核对工具参数及额度；不要将历史走势表述为未来收益保证。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "eastmoney-mcp",
       "name": "东方财富量化（社区）",
       "vendor": "社区连接器",
@@ -1286,6 +1621,58 @@
           "title": "查看股票行情",
           "text": "查询目标 A 股的最新可用行情和近期 K 线，明确标注数据时间与不确定性，不提供投资建议",
           "server": "eastmoney"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "eastmoney-miaoxiang",
+      "name": "东方财富妙想 · 金融数据",
+      "vendor": "东方财富",
+      "icon": "📊",
+      "category": "金融投资",
+      "summary": "多市场金融指标 / 宏观数据 / 研报资讯 / 公告检索",
+      "description": "连接东方财富妙想官方金融数据 MCP，在账号权益范围内查询 A 股、港股、美股、基金、债券、指数板块及宏观行业数据，支持证券筛选、公告和研报资讯检索。使用 em_api_key 请求头鉴权，调用按账号实际规则消耗额度；具体费用以平台和账号套餐为准。结构化指标、公告与研报使用不同工具；K 线图工具不代替行情数值查询。结果应保留来源、统计日期、报告期、单位和缺失项。已发现 12 个工具；根据用户提供的 DSH 单次实测结果，单只 A 股证券简称与首发上市日期查询验收通过，其余工具未逐项验收。数据使用受东方财富及妙想适用协议、账号授权约束，不提供数据转售或再分发许可。",
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://ai.eastmoney.com/skills",
+      "tags": [
+        "东方财富",
+        "妙想",
+        "国内数据",
+        "金融数据",
+        "宏观经济",
+        "API Key",
+        "按量计费"
+      ],
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "em_api_key",
+        "credentialName": "妙想 EM API Key",
+        "credentialPlaceholder": "在本机填写妙想 API Key",
+        "credentialDescription": "从妙想平台获取 API Key，原样填写，不添加 Bearer 前缀。仅在本机密钥框输入。",
+        "credentialHelpLabel": "官方 MCP 接入指南",
+        "credentialHelpUrl": "https://mxapi.eastmoney.com/mxds/doc/mcp-install.md"
+      },
+      "servers": [
+        {
+          "serverKey": "mx-ds-mcp",
+          "serverName": "mx-ds-mcp",
+          "transport": "streamable-http",
+          "url": "https://mxapi.eastmoney.com/mxds/mcp"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询东方财富证券基础信息",
+          "server": "mx-ds-mcp",
+          "text": "查询东方财富（300059.SZ）的证券简称和上市日期。先确认账号调用额度，使用 A 股金融数据工具，保留来源与缺失项，不追加行情、新闻或下载。"
+        },
+        {
+          "title": "比较两家公司的年度财务数据",
+          "server": "mx-ds-mcp",
+          "text": "比较东方财富与同花顺 2025 年年度营业收入和归母净利润。先确认账号调用额度，核对报告期、单位和合并报表口径，注明数据来源；无可用数据时说明缺失，不推算。"
         }
       ]
     },
@@ -1443,6 +1830,56 @@
     },
     {
       "schemaVersion": 1,
+      "id": "everyinfra-public-data",
+      "name": "EveryInfra 万有引擎 · 公开数据与搜索",
+      "vendor": "EveryInfra 万有引擎",
+      "icon": "🌐",
+      "category": "调研分析",
+      "summary": "电商与社媒公开数据 / 网页搜索 / 内容提取",
+      "description": "通过 EveryInfra 聚合电商、社媒与网页公开数据，支持商品、评论、内容检索及市场研究。采用 Bearer API Key，通过免费能力目录确认平台、参数、返回条数和价格后再查询；数据和搜索按厂商规则扣费，批量目标、分页或部分能力可能单独计量。EveryInfra 为第三方聚合服务，并非所覆盖平台的官方数据接口；数据使用须遵守来源平台条款与适用权限。默认端点还提供验证码识别、AI 文本处理、账户及客服工单工具，不能将全部工具视为只读数据查询。已发现12个工具；根据用户提供的结果，免费能力目录运行验收通过，返回110个平台并包含Amazon。验收仅覆盖目录查询，其余工具及收费数据查询尚未验收；平台数量与价格以实际返回为准。",
+      "tags": [
+        "EveryInfra",
+        "万有引擎",
+        "电商数据",
+        "社媒数据",
+        "网页搜索",
+        "海外服务"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://everyinfra.com/mcp-server",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "EveryInfra API Key",
+        "credentialPlaceholder": "填写 API Key，不加 Bearer 前缀",
+        "credentialDescription": "在 EveryInfra 控制台创建 API Key，仅在本机填写。按能力及账号规则计费。",
+        "credentialHelpUrl": "https://everyinfra.com/docs",
+        "credentialHelpLabel": "官方接入与密钥指南"
+      },
+      "servers": [
+        {
+          "serverKey": "everyinfra",
+          "serverName": "everyinfra",
+          "transport": "streamable-http",
+          "url": "https://api.everyinfra.com/mcp"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看 Amazon 数据能力与价格",
+          "server": "everyinfra",
+          "text": "仅调用一次 EveryInfra 免费能力目录工具 everyinfra_list_capabilities，使用空参数 {}，从返回内容中筛选 Amazon，列出 action、必填参数、单次条数上限和计费规则。缺失字段写未提供，不追加查询，不发起收费数据查询。"
+        },
+        {
+          "title": "规划猫咪饮水机商品调研",
+          "server": "everyinfra",
+          "text": "我想研究美国 Amazon 的猫咪饮水机商品。先以空参数 {} 查询一次 EveryInfra 免费能力目录，从返回内容筛选 Amazon，说明商品与评论能力、必要参数、样本范围和预计费用，等待我确认预算后再取数。报告保留来源和获取时间，不将样本视为全市场，不读取联系人或创建工单。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "exa-search",
       "name": "Exa·网络搜索",
       "vendor": "Exa",
@@ -1569,6 +2006,60 @@
     },
     {
       "schemaVersion": 1,
+      "id": "fastmoss-tiktok-commerce",
+      "name": "FastMoss · TikTok电商数据",
+      "vendor": "FastMoss",
+      "icon": "🛍️",
+      "category": "调研分析",
+      "summary": "TikTok 商品 / 达人 / 店铺 / 广告与类目研究",
+      "description": "连接 FastMoss 官方 MCP，通过 OAuth 查询 TikTok Shop 商品、达人、店铺、MCN、短视频、直播、广告及类目数据，支持选品、竞品分析和市场研究。需使用本人 FastMoss 账号授权，工具权限与积分消耗取决于套餐；发现工具不代表全部可用。数据口径、币种和统计期以返回值为准。平台数据仅限协议允许的商业分析，未经书面同意不得转售、共享、公开展示或批量下载。已确认连接与79个工具发现；运行验收通过的范围仅为美国市场单日热销商品榜单，其他工具及市场尚未验收。",
+      "tags": [
+        "FastMoss",
+        "TikTok Shop",
+        "跨境电商",
+        "选品",
+        "达人分析",
+        "OAuth",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://developers.fastmoss.com/zh/docs/mcp/setup.html",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://mcp.fastmoss.com",
+        "scope": "",
+        "clientName": "DeepSeek Harness - FastMoss MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "fastmoss",
+          "serverName": "fastmoss",
+          "transport": "streamable-http",
+          "url": "https://mcp.fastmoss.com/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "看看美国市场热销商品",
+          "server": "fastmoss",
+          "text": "查看 TikTok Shop 美国市场最近可用日销量排名前3的商品，列出商品名、价格、销量和销售额，并说明统计日期、币种和缺失字段。先说明本次查询的积分消耗并取得授权；只取第一页，不追加详情、联系人或下载。结果仅供本次内部研究。"
+        },
+        {
+          "title": "了解美妆类目的机会",
+          "server": "fastmoss",
+          "text": "分析 TikTok Shop 美国市场美妆类目最近一个完整月的规模、增长和竞争集中度。先核对支持的类目与时间范围，说明需要的调用次数和积分预算，经确认后执行；返回中未提供的指标如实注明，不补猜、不导出明细。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "feishu",
       "name": "飞书开放平台",
       "vendor": "飞书",
@@ -1687,6 +2178,59 @@
           "title": "检查财务工作簿",
           "text": "只读取指定 Excel 工作簿并梳理工作表、关键公式和缺失项；未经我确认不要写入或覆盖文件",
           "server": "financial-modeling"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "finchina-financial-risk-data",
+      "name": "财汇 · 金融与风险数据",
+      "vendor": "财汇",
+      "icon": "📊",
+      "category": "金融投资",
+      "summary": "债券与基金 / 宏观区域经济 / 企业财务与风险",
+      "description": "连接财汇 MCP，在账号授权范围内查询债券、基金、股票、企业财务与风险、宏观与区域经济、新闻公告等数据。使用 API Key（x-api-key），属于按账号权益和数据查询量计费的服务，部分模块需要额外权限。采用先获取子工具定义、再执行查询的两步流程。已发现 42 个顶层工具；代表性基金档案查询链路运行验收通过，返回代码、全称与管理人，但本次请求的基金类型和成立日期未匹配，部分记录存在空值，其余能力尚未验收。保留参数处理警告、日期、单位、覆盖范围和缺失值，注明来源：财汇MCP。使用范围以用户协议及账号合同为准，须遵守境内访问和数据使用要求；连接器不授予数据转售、公开再分发或境外传输许可。",
+      "tags": [
+        "财汇",
+        "FinChina",
+        "国内数据",
+        "债券",
+        "基金",
+        "宏观经济",
+        "企业数据",
+        "风险数据",
+        "API Key",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://mcp.finchina.com/",
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "x-api-key",
+        "credentialName": "财汇 API Key",
+        "credentialPlaceholder": "填写财汇 API Key，不加 Bearer 前缀",
+        "credentialDescription": "使用财汇发放的 API Key，原样填写；仅在本机保存。"
+      },
+      "servers": [
+        {
+          "serverKey": "caihui-mcp",
+          "serverName": "caihui-mcp",
+          "transport": "streamable-http",
+          "url": "https://mcp.finchina.com/finchina-data-mcp-server/mcp"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询沪深300ETF基础档案",
+          "server": "caihui-mcp",
+          "text": "查询沪深300ETF（510300）的基金代码、全称和基金管理人。先确认调用次数与费用，再读取基金档案子工具定义并查询；保留代码后缀、参数处理警告及缺失字段，不将不同代码记录直接计为不同基金。数据日期未返回时注明未知，标注数据来源：财汇MCP，不自动追加净值、持仓或下载。"
+        },
+        {
+          "title": "比较长三角三省市经济指标",
+          "server": "caihui-mcp",
+          "text": "比较上海、江苏、浙江 2025 年地区生产总值和一般公共预算收入。先核对可用指标、统计期间、单位及调用费用，经确认后查询；区分数据缺失与零值，不混用不同报告期，注明数据来源：财汇MCP。"
         }
       ]
     },
@@ -1969,6 +2513,212 @@
           "title": "查找珊瑚礁数据集",
           "text": "检索与印度洋珊瑚礁相关的 GBIF 数据集，列出发布机构、时间覆盖、地理范围、记录数量和许可，并给出规范引用方式。",
           "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "geekbi-shein-data",
+      "name": "极鲸云 · SHEIN市场数据",
+      "vendor": "极鲸云 GeekBI / 青岛极鲸网络科技有限公司",
+      "icon": "🐳",
+      "category": "调研分析",
+      "summary": "SHEIN 商品 / 店铺 / 类目 / 关键词 / 评论与图搜同款",
+      "description": "通过极鲸云官方 MCP 查询 SHEIN 站点、商品、店铺、类目、关键词与评论，支持选品、竞品分析和市场研究。需在 DSH 主机安装 uv/uvx，首次启动会获取官方 Python 程序。无需在连接器中填写 Key；首次查询如返回登录链接，请在浏览器完成极鲸云登录，再返回对话继续，登录状态由厂商程序保存在本机。这是厂商登录流程，并非 DSH 一键 OAuth。数据访问及费用以账号套餐和平台规则为准。已依据用户实测完成站点清单查询验收，返回 31 个站点；商品、店铺等其余工具尚未逐项验收。结果须保留站点、币种、时间与样本范围；数据转载或商业使用需遵守厂商授权要求。本服务由极鲸云提供，并非 SHEIN 官方产品。",
+      "tags": [
+        "极鲸云",
+        "GeekBI",
+        "SHEIN",
+        "跨境电商",
+        "选品",
+        "市场研究",
+        "国内服务商",
+        "厂商网页登录",
+        "stdio"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://open.geekbi.com/mcp/geekbi-shein-research-mcp",
+      "probeStatus": "pass",
+      "probeCheckedAt": 1795270297745,
+      "auth": {
+        "mode": "none",
+        "credentialDescription": "连接阶段无需填写 Key；首次工具调用按返回链接完成极鲸云网页登录，厂商程序在本机保存登录状态。",
+        "credentialHelpLabel": "极鲸云官方接入说明",
+        "credentialHelpUrl": "https://open.geekbi.com/mcp/geekbi-shein-research-mcp"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "geekbi-shein-research",
+          "command": "uvx",
+          "args": [
+            "--from",
+            "git+https://github.com/geekbi/geekbi-shein-research-mcp@ce026a3d4684812d5431ce6fceebe49159be474d",
+            "geekbi-shein-mcp"
+          ],
+          "transport": "stdio"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看可用站点与币种",
+          "text": "查询极鲸云 SHEIN 当前可用站点，列出站点名称、站点 ID 和币种。如果返回登录链接，先提示我完成厂商登录并停止，待我确认后继续；不要猜测站点 ID，不追加商品或店铺查询。",
+          "server": "main"
+        },
+        {
+          "title": "查看美国站连衣裙商品",
+          "text": "使用极鲸云 SHEIN 商品搜索，查看美国站关键词 dress 的前 3 件商品，仅查询第 1 页。执行前确认账号费用与我的额度授权，不明确则先询问。列出返回的名称、价格、币种、销量口径与原始商品链接，缺失项标明未返回；这是单页样本，不代表全市场，不追加查询或下载。如需厂商登录，先提示并停止。",
+          "server": "main"
+        }
+      ],
+      "toolsSnapshot": [
+        {
+          "serverKey": "main",
+          "serverName": "geekbi-shein-research",
+          "tools": [
+            {
+              "name": "shein_site_list",
+              "description": "实时查询 SHEIN 可用站点、站点 ID 和币种。用户指定非默认市场时先调用；不猜测站点 ID。"
+            },
+            {
+              "name": "shein_goods_search",
+              "description": "搜索和筛选 SHEIN 商品，分析价格、销量、销售额、评分、上架时间及当前接口提供的竞争指标。只生成用户所需的最小条件，未覆盖全部分页时明确为样本。"
+            },
+            {
+              "name": "shein_image_search",
+              "description": "用本地图片、URL、Data URI 或 Base64 图片搜索 SHEIN 视觉同款，并在视觉候选池内叠加商品条件。视觉相似不等于规格、材质或供应链完全相同。"
+            },
+            {
+              "name": "shein_mall_search",
+              "description": "搜索和筛选 SHEIN 店铺，分析经营规模、增长、供给结构和竞争表现。未覆盖全部分页时明确为样本。"
+            },
+            {
+              "name": "shein_category_search",
+              "description": "搜索 SHEIN 类目及市场指标，取得可信类目 ID，研究规模、需求、供给与竞争；类目 ID 不可猜测。"
+            },
+            {
+              "name": "shein_keyword_search",
+              "description": "搜索 SHEIN 关键词及需求供给指标，研究热度、增长和竞争；不能把局部样本表述为全市场。"
+            },
+            {
+              "name": "shein_review_search",
+              "description": "按明确商品 ID 查询 SHEIN 评论，分析卖点、痛点和规格风险；不能用于全站找商品，也不以单条评论外推。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "genebe-public-genetics",
+      "name": "GeneBe · 基因与变异研究",
+      "vendor": "GeneBe",
+      "icon": "🧬",
+      "category": "调研分析",
+      "summary": "公开基因与变异注释 / 坐标转换 / 非商业科研",
+      "description": "连接 GeneBe 官方公共 MCP，查询基因标识、公开变异注释、ACMG 解释、转录本影响及基因组坐标转换。免账号、免 Key，只读入口按 IP 共享限流，不接入个人样本。仅限非商业研究与教育用途，不用于临床诊断；官网另有限制数据用于 AI 建模的条款，不应将服务端代码的 MIT 许可视为数据许可。实际发现 6 个工具，一次 TP53 基因资料查询已验收，其余 5 个工具未逐项验收；该次疾病关联列表标记 truncated=true，不能当作完整列表。输出应保留基因组版本、来源和截断信息，不推断个人患病风险。",
+      "tags": [
+        "GeneBe",
+        "海外数据",
+        "基因",
+        "变异",
+        "非商业科研",
+        "教育",
+        "免费公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://docs.genebe.net/docs/mcp/",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "genebe-public-genetics",
+          "transport": "streamable-http",
+          "url": "https://mcp.genebe.net/v1/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询 TP53 基因资料",
+          "text": "仅调用 GeneBe 的 get_gene 一次，gene 为 TP53，include_transcripts 为 false。用中文列出基因标准名称、HGNC/Ensembl 标识、MANE Select 转录本及来源链接；说明基因组版本与 truncated 标记，不把疾病关联解释为个人患病风险。仅用于非商业研究与教育。",
+          "server": "main"
+        },
+        {
+          "title": "研究基因组坐标转换",
+          "text": "将公开示例 chr17:7674220 从 hg38 转换至 hg19。先核对 GeneBe liftover_coordinate 的实际参数，仅执行一次坐标转换，列出输入与输出版本、坐标口径及失败或歧义信息，不输入个人样本。仅用于非商业研究与教育。",
+          "server": "main"
+        }
+      ],
+      "probeCheckedAt": 1795677486459
+    },
+    {
+      "schemaVersion": 1,
+      "id": "gildata-financial-query",
+      "name": "聚源金融综合问数",
+      "vendor": "恒生聚源",
+      "icon": "📊",
+      "category": "金融投资",
+      "summary": "金融产品 / 财务报表 / 宏观行业数据问数",
+      "description": "连接恒生聚源金融数据，通过自然语言查询股票、基金、债券、指数等金融产品数据、财务报表、宏观与行业指标和公告，并支持股票、基金及基金经理条件筛选。已发现9个工具，单次公司年度财务指标查询验收通过；其余工具尚未验收。数据范围、时效与费用以账号授权和套餐为准；结果应保留报告期、单位和缺失项，未返回来源链接或更新时间时明确说明。 通过本地适配连接官方服务，需自行提供聚源 Token。服务条款未公开，尚未核验；数据使用范围以本人账号合同为准，不附带再分发权。",
+      "tags": [
+        "聚源",
+        "恒生聚源",
+        "金融数据",
+        "财务报表",
+        "宏观经济",
+        "API Key",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://website.gildata.com/",
+      "auth": {
+        "mode": "api-key",
+        "credentialFields": [
+          {
+            "key": "apiKey",
+            "label": "聚源 Token / API Key",
+            "required": true,
+            "secret": true,
+            "description": "仅在本机填写本人聚源 Token，不加 Bearer 前缀。"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "gildata-finquery",
+          "serverName": "gildata-finquery",
+          "transport": "stdio",
+          "command": "npx",
+          "args": [
+            "--yes",
+            "--package=dsh-mcp-connector@0.2.118",
+            "dsh-gildata-mcp-bridge"
+          ],
+          "credentialBindings": {
+            "GILDATA_API_KEY": "apiKey"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询恒生电子年度财务指标",
+          "text": "查询恒生电子（600570）2025年年度营业收入和归母净利润，注明单位与报告期。先核对账户额度，仅调用一次 FinQuery；缺失数据直接说明，不自动追加查询。",
+          "server": "gildata-finquery"
+        },
+        {
+          "title": "查看宏观经济年度变化",
+          "text": "查询中国2023—2025年国内生产总值及同比增速，列出年份、单位、统计口径、来源与可得更新时间。先核对账户额度与工具支持范围，不补造缺失值。",
+          "server": "gildata-finquery"
         }
       ]
     },
@@ -2421,6 +3171,59 @@
     },
     {
       "schemaVersion": 1,
+      "id": "ifind-financial-data",
+      "name": "同花顺 iFinD · 金融数据",
+      "vendor": "同花顺 iFinD",
+      "icon": "📈",
+      "category": "金融投资",
+      "summary": "证券指标 / 宏观经济 / 公告资讯 / 市场统计",
+      "description": "连接同花顺 iFinD 金融数据综合 MCP，在账号权益范围内查询股票、债券、基金、港美股、指数板块、期货期权、宏观行业指标及公告资讯。不包含快查企业数据或法智服务。使用 MCP 密钥，提供试用额度及付费套餐，查询消耗账号额度。日频指标、高频行情、证券筛选和全市场统计使用不同工具；高频行情仅支持交易日日内 Level1 数据，债券高频行情仅覆盖交易所市场。结果应保留来源、日期、频率、单位和缺失项。已发现 11 个工具，单只 A 股证券简称与上市日期查询验收通过，其余能力未逐项验收。账号仅限本人或约定主体使用，内部研究及数据使用须遵守 iFinD 协议与账号合同，不提供数据转售或再分发许可。",
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://mcp.51ifind.com/",
+      "tags": [
+        "同花顺",
+        "iFinD",
+        "国内数据",
+        "金融数据",
+        "宏观经济",
+        "API Key",
+        "免费试用",
+        "付费服务"
+      ],
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "Authorization",
+        "credentialName": "iFinD MCP 密钥",
+        "credentialPlaceholder": "填写官方生成配置中的 Authorization 完整值",
+        "credentialDescription": "在 iFinD MCP 个人中心获取 MCP 密钥，原样填写，不自行添加 Bearer 前缀。凭据仅在本机输入。",
+        "credentialHelpLabel": "官方开通与密钥指南",
+        "credentialHelpUrl": "https://mcp.51ifind.com/#/documents/guide-prepare"
+      },
+      "servers": [
+        {
+          "serverKey": "hexin-ifind-ds-mcp",
+          "serverName": "hexin-ifind-ds-mcp",
+          "transport": "streamable-http",
+          "url": "https://api-mcp.51ifind.com:8643/ds-mcp-servers/hexin-ifind-ds-mcp"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询同花顺证券基础信息",
+          "server": "hexin-ifind-ds-mcp",
+          "text": "查询同花顺（300033.SZ）的证券简称和上市日期，使用 A 股证券指标查询工具；先确认调用额度，保留来源与缺失项，不追加行情、新闻或下载。"
+        },
+        {
+          "title": "比较两家公司的财务指标",
+          "server": "hexin-ifind-ds-mcp",
+          "text": "比较同花顺与恒生电子 2025 年年度营业收入和归母净利润。先确认调用额度，使用证券指标工具，核对报告期、单位和合并报表口径，注明 iFinD 来源；无可用数据时说明缺失，不推算。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "ilostat-labour-statistics",
       "name": "ILOSTAT 全球劳工统计",
       "vendor": "Sidney Bissoli（独立社区项目）",
@@ -2522,6 +3325,61 @@
     },
     {
       "schemaVersion": 1,
+      "id": "ipinfo-ip-data",
+      "name": "IPinfo · IP地理与网络数据",
+      "vendor": "IPinfo",
+      "icon": "🌐",
+      "category": "开发工具",
+      "summary": "IP国家与洲 / ASN网络归属 / 地理与代理检测",
+      "description": "连接 IPinfo 官方 MCP，查询公共 IP 的国家、洲和 ASN 网络归属，适合网络排障、流量地域分析与网络研究。OAuth 登录本人 IPinfo 账号；也可手动使用控制台现有 API Token 作为 Bearer 凭据，无需另领 MCP Key。Lite 提供基础数据，城市级地理、隐私及住宅代理检测受付费套餐权限限制，额度与费用以账号规则为准。已发现6个工具；单次公共 IP Lite 查询运行验收通过，其余5个工具和详细模式尚未验收。空结果或权限错误不代表没有代理风险。IP 地理信息不代表个人精确位置；数据使用遵守 IPinfo 服务条款及账号许可，卡片不提供数据再分发或商业转售授权。",
+      "tags": [
+        "IPinfo",
+        "海外数据",
+        "IP地理",
+        "ASN",
+        "网络数据",
+        "OAuth",
+        "免费基础数据",
+        "付费扩展"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://ipinfo.io/developers/mcp-server",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://ipinfo.io",
+        "scope": "ipinfo:read",
+        "clientName": "DeepSeek Harness - IPinfo MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "ipinfo",
+          "serverName": "ipinfo-ip",
+          "transport": "streamable-http",
+          "url": "https://mcp.ipinfo.io/",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询公共 IP 的国家和网络归属",
+          "server": "ipinfo",
+          "text": "用 IPinfo 查询公共 IP 8.8.8.8 的国家、洲、ASN、网络组织和域名，使用 ipinfo_lookup 且 detailed=false。列出错误与缓存命中信息；不追加隐私检测或付费详细查询，不把 IP 地理信息解释为个人位置。"
+        },
+        {
+          "title": "比较两个公共 DNS 的网络归属",
+          "server": "ipinfo",
+          "text": "用 IPinfo 的 ipinfo_lookup 一次查询 8.8.8.8 和 1.1.1.1，detailed=false，以表格比较国家、洲、ASN、组织和域名。按真实返回说明分页、错误和 API 调用次数；不推测未返回字段，不追加查询。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "itjuzi-venture-capital-data",
       "name": "IT桔子创投数据",
       "vendor": "IT桔子",
@@ -2543,7 +3401,7 @@
       "homepage": "https://mcp.itjuzi.com/",
       "probeStatus": "partial",
       "probeCheckedAt": 1791282042000,
-      "probeReportUrl": "https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/runtime-acceptance/itjuzi-2026-10-06/itjuzi-venture-capital-data.md",
+      "probeReportUrl": "https://github.com/duhu2000/dsh-mcp-connector-registry/blob/401c6bc8c6cfbc4da7aa96d5a00236af39548bf0/docs/verification/itjuzi-venture-capital-data.md",
       "auth": {
         "mode": "bearer",
         "credentialName": "IT桔子 MCP API Key",
@@ -2574,6 +3432,78 @@
           "server": "itjuzi-venture-capital-data"
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "iyiou-financing-data",
+      "name": "亿欧数据 · 产业投融资",
+      "vendor": "亿欧",
+      "icon": "📊",
+      "category": "金融投资",
+      "summary": "企业融资历史 / 投资方 / 投融资事件筛选",
+      "description": "连接亿欧官方投融资 MCP，支持企业名称匹配、企业融资历史、批量融资事件查询，以及按融资时间和投资方筛选事件。需在亿欧申请 Client ID 与 Client Secret，调用按账号权益及服务方规则计费。市场卡片双凭据配置需 MCP连接器 v0.2.116 或更高版本；已有 JSON 导入连接可继续使用。已通过连接、4 个工具发现及单次投融资事件查询验收，其余 3 个工具尚未逐项验收。结果中的来源、采集时间和费用可能不返回，应如实注明，不推断缺失值。本卡片由 DSH 社区维护；服务条款未公开，尚未核验，数据使用范围以用户与亿欧的约定为准，不授予额外转售或再分发许可。",
+      "tags": [
+        "亿欧",
+        "国内数据",
+        "企业数据",
+        "投融资",
+        "投资机构",
+        "产业研究",
+        "API Key",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://data.iyiou.com/ai",
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "X-Client-Secret",
+        "credentialName": "Client ID 与 Client Secret（需 v0.2.116+）",
+        "credentialDescription": "如只显示一个输入框，请升级 MCP连接器至 v0.2.116 或更高版本。两个凭据分别填写，均不加 Bearer 前缀。",
+        "credentialHelpUrl": "https://data.iyiou.com/ai",
+        "credentialHelpLabel": "前往亿欧申请 MCP 凭据",
+        "headerCredentialFields": [
+          {
+            "key": "clientId",
+            "label": "Client ID",
+            "required": true,
+            "placeholder": "请输入亿欧 Client ID"
+          },
+          {
+            "key": "clientSecret",
+            "label": "Client Secret",
+            "required": true,
+            "placeholder": "请输入亿欧 Client Secret",
+            "description": "原样填写，仅保存在本机连接中，不写入市场目录或对话。"
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "iyiou-invest",
+          "serverName": "iyiou-invest",
+          "transport": "streamable-http",
+          "url": "https://mcp.iyiou.com/invest",
+          "headerCredentialBindings": {
+            "X-Client-Id": "clientId",
+            "X-Client-Secret": "clientSecret"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看一个月的融资事件",
+          "server": "iyiou-invest",
+          "text": "查询 2026 年 10 月的投融资事件。先核对本次费用并取得额度授权，仅调用 filter_invest_events 一次，arguments 为 {page:1,page_size:3,invest_time_start:\"2026-10-01\",invest_time_end:\"2026-10-31\"}。列出返回的企业、融资日期、轮次、金额及投资方，缺失字段注明未返回；说明仅展示第一页3条，不推断完整市场规模。不重试、不翻页、不下载。"
+        },
+        {
+          "title": "查询企业融资历史",
+          "server": "iyiou-invest",
+          "text": "查询北京智谱华章科技有限公司的融资历史。先确认所需调用次数及费用并取得授权，再匹配企业并查询第一页最多5条；如名称不唯一先让我确认。整理日期、轮次、金额和投资方，来源或采集时间未返回时如实注明，不补猜、不自动翻页或下载。"
+        }
+      ],
+      "probeReportUrl": "https://github.com/duhu2000/dsh-mcp-connector-registry/blob/401c6bc8c6cfbc4da7aa96d5a00236af39548bf0/docs/verification/iyiou-financing-data.md"
     },
     {
       "schemaVersion": 1,
@@ -3331,6 +4261,109 @@
     },
     {
       "schemaVersion": 1,
+      "id": "mozlen-trademark",
+      "name": "摩知轮商标检索",
+      "vendor": "摩知轮（北京摩知轮科技有限公司）",
+      "icon": "🔎",
+      "category": "法律合规",
+      "summary": "国内外商标 / 图形近似 / 公告 / 商标裁文",
+      "description": "通过摩知轮官方 MCP 和本人账号 OAuth 授权，检索国内外商标、图形近似、国内公告、驳回通知、异议决定、评审裁文、诉讼判决与域名仲裁。文字检索使用国家名称，图形检索使用服务端支持的国家代码，范围以实际工具参数为准。按账号积分及服务规则计费，免费体验与图形检索权益不同。已确认 OAuth 连接及发现8个工具；中国“摩知轮”商标名称检索已通过单次验收，其余7个工具未逐项验收。遵守摩知轮用户协议与账号使用限制，不附带数据转售或再分发权；检索结果需核对来源、法律状态及日期，不据此直接认定商标可注册或不存在侵权风险。",
+      "tags": [
+        "摩知轮",
+        "国内数据",
+        "商标",
+        "知识产权",
+        "图形检索",
+        "OAuth"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://www.mozlen.com/",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://www.mozlen.com",
+        "clientName": "DeepSeek Harness - Mozlen MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "mozlen-trademark",
+          "serverName": "mozlen-trademark",
+          "transport": "streamable-http",
+          "url": "https://www.mozlen.com/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询中国“摩知轮”商标",
+          "server": "mozlen-trademark",
+          "text": "查询中国范围内名称为“摩知轮”的商标，仅取第一页最多3条。先核对实际参数和账号费用，使用 trademark_search，country 为 [\"中国\"]；支持精确匹配时使用精确匹配。列明商标名称、申请或注册号、尼斯类别、法律状态及返回日期，缺失项标明未提供。不翻页、不下载、不追加图形或其他查询，不据此直接判断可注册性。"
+        },
+        {
+          "title": "查询美国“MOZLEN”商标",
+          "server": "mozlen-trademark",
+          "text": "查询美国范围内名称为“MOZLEN”的商标，仅取第一页最多3条。先核对 trademark_search 的国家枚举、匹配参数及账号费用，不猜测国家值；列明名称、申请或注册号、尼斯类别和法律状态。无结果时说明检索范围及限制，不将无结果解释为可注册，不追加查询或下载。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "nasa-earthdata-cmr",
+      "name": "NASA Earthdata · 地球科学数据目录",
+      "vendor": "NASA Earthdata",
+      "icon": "🌍",
+      "category": "调研分析",
+      "summary": "遥感数据集发现 / 地区与时间筛选 / 数据文件目录与引用",
+      "description": "连接 NASA 官方 Earthdata MCP，检索 Common Metadata Repository（CMR）中的地球科学数据集、数据文件目录、变量、服务及引用信息，适用于遥感和环境研究。公共目录查询免账号、免 Key；部分数据访问、下载或转换服务可能需要 Earthdata Login 和对应权限。本次实际发现 7 个工具，并通过指定地区与时间的数据集目录检索验收；具体数据文件、下载和转换尚未验收。数据集覆盖范围相交不代表区域内一定有可用文件，应继续核对 granules 后再作判断。保留数据集标识、版本、DOI、覆盖范围与查询时间；数据使用及再分发遵循各数据集的 Use Constraints 和许可证。",
+      "tags": [
+        "NASA",
+        "Earthdata",
+        "海外数据",
+        "遥感",
+        "地球科学",
+        "气象",
+        "数据目录",
+        "免费公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://nasa.github.io/earthdata-mcp/consumers/earthdata-mcp-server-user-guide/",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "nasa-earthdata-cmr",
+          "transport": "streamable-http",
+          "url": "https://cmr.earthdata.nasa.gov/mcp/v1",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "寻找长三角地表温度数据集",
+          "text": "检索 2025 年 7 月、东经 119—122 度和北纬 30—32 度矩形区域内的 MODIS 地表温度候选数据集，最多返回 3 个，列出名称、版本、DOI 和时空覆盖。说明这是长三角局部矩形示例；仅检索目录，不下载文件，不能把目录匹配视为实际观测文件已核验。",
+          "server": "main"
+        },
+        {
+          "title": "寻找北京降水数据集",
+          "text": "检索 2025 年 8 月、东经 115.5—117.5 度和北纬 39.5—41.1 度矩形区域内的降水候选数据集，最多返回 3 个，说明空间分辨率、时间分辨率、数据来源和缺失信息；只检索公共目录，不提交转换任务或下载数据。",
+          "server": "main"
+        }
+      ],
+      "probeCheckedAt": 1795593371047
+    },
+    {
+      "schemaVersion": 1,
       "id": "neon",
       "name": "Neon",
       "vendor": "Neon",
@@ -3770,6 +4803,56 @@
     },
     {
       "schemaVersion": 1,
+      "id": "open-targets-platform",
+      "name": "Open Targets · 疾病与靶点数据",
+      "vendor": "Open Targets",
+      "icon": "🧬",
+      "category": "调研分析",
+      "summary": "疾病关联靶点 / 基因与药物检索 / 研究证据与关联评分",
+      "description": "连接 Open Targets 官方公共 MCP，检索疾病、靶点、药物等实体，并查询疾病与靶点的关联证据和评分。免账号、免 Key，服务仍处于实验和持续开发阶段。使用前应从实体检索结果取得当前标识，再按实际 GraphQL Schema 查询。结果用于科研信息检索，关联分数不等于致病概率或治疗效果。实际发现 5 个工具；乳腺癌关联靶点查询已验收，其他能力未逐项验收。平台数据采用 CC0 1.0，代码采用 Apache 2.0；引用结果时保留平台版本、疾病标识、查询时间和来源。",
+      "tags": [
+        "Open Targets",
+        "海外数据",
+        "生命科学",
+        "疾病",
+        "靶点",
+        "科研",
+        "免费公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://platform-docs.opentargets.org/data-access/model-context-protocol",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "open-targets-platform",
+          "transport": "streamable-http",
+          "url": "https://mcp.platform.opentargets.org/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看乳腺癌关联靶点",
+          "text": "先检索 breast carcinoma 的当前疾病标识并核对名称，再查询直接关联分数最高的 3 个靶点。列出基因符号、靶点标识和关联评分，保留 Open Targets 来源与查询时间；不要将关联评分解释为致病概率或治疗效果。",
+          "server": "main"
+        },
+        {
+          "title": "确认 BRCA1 靶点",
+          "text": "在 Open Targets 中检索 BRCA1，核对实体类型并列出返回的标准标识与来源；只做实体检索，不追加药物或疾病查询。",
+          "server": "main"
+        }
+      ],
+      "probeCheckedAt": 1795593593521
+    },
+    {
+      "schemaVersion": 1,
       "id": "openalex-research-catalog",
       "name": "OpenAlex 全球学术研究",
       "vendor": "cyanheads（独立社区项目）",
@@ -3816,6 +4899,61 @@
           "server": "main"
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "published": true,
+      "featured": false,
+      "probeStatus": "partial",
+      "id": "openboost-cross-border-data",
+      "name": "OpenBoost 跨境数据",
+      "vendor": "OpenBoost",
+      "icon": "🌐",
+      "category": "调研分析",
+      "summary": "Amazon / TikTok / 跨境选品与竞品研究",
+      "description": "有限验收：连接及 104 个工具发现已通过；2026-11-15 本次测试账号的 Amazon 关键词趋势单次业务查询未通过，返回 HTTP 401 / API_KEY_INVALID，需核对密钥或该接口订阅权益。其他业务工具尚未验收。连接 OpenBoost 官方 MCP，查询套餐许可范围内的 Amazon、TikTok、专利和社交媒体数据，用于跨境市场研究与竞品分析。使用 secret-key Header 鉴权，查询可能消耗套餐额度。服务还包含账号查询和套餐下单工具；本卡片示例仅用于数据研究，不授权创建订单、购买或支付。工具未提供只读注解，下单工具未验证独立禁用，使用前请核对宿主权限。结果需保留数据来源、统计期间和覆盖限制。本卡片由 DSH 社区独立维护，并非 OpenBoost 官方产品或背书。",
+      "tags": [
+        "OpenBoost",
+        "跨境电商",
+        "Amazon",
+        "TikTok",
+        "API Key",
+        "付费服务"
+      ],
+      "homepage": "https://openboostai.com/mcp-list",
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "secret-key",
+        "credentialName": "OpenBoost MCP Secret Key",
+        "credentialPlaceholder": "请输入 OpenBoost MCP Secret Key",
+        "credentialDescription": "请在 DSH 本机填写 Secret Key；按套餐授权调用，业务查询可能计费。",
+        "credentialHelpUrl": "https://openboostai.com/mcp-list",
+        "credentialHelpLabel": "获取 OpenBoost MCP 密钥"
+      },
+      "servers": [
+        {
+          "serverKey": "openboost-cross-border-data",
+          "serverName": "openboost_cross_border_data",
+          "url": "https://mcp.openboostai.com/mcp-servers/openboost-all-mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看美国无线充电器搜索趋势",
+          "text": "先确认本次查询的套餐权益与费用；如需消耗额度，取得用户授权后再执行。使用 OpenBoost 查询 Amazon 美国站 wireless charger 关键词最近可得的月度搜索趋势；先核对站点和时间范围，再说明旺季变化、来源与缺失月份。最多执行一次查询，不自动重试，不创建套餐订单、不购买或支付。",
+          "server": "openboost-cross-border-data"
+        },
+        {
+          "title": "了解 TikTok 美国市场",
+          "text": "先确认本次查询的套餐权益与费用；如需消耗额度，取得用户授权后再执行。使用 OpenBoost 查询 TikTok 美国市场最近可得的市场概览，说明统计期间、指标含义和数据覆盖；区分观察到的数据与分析判断。最多执行一次查询，不自动重试，不读取账号订单、不创建套餐订单、不购买或支付。",
+          "server": "openboost-cross-border-data"
+        }
+      ],
+      "probeCheckedAt": 1794663547000
     },
     {
       "schemaVersion": 1,
@@ -3918,6 +5056,60 @@
     },
     {
       "schemaVersion": 1,
+      "id": "patentics-patent-research",
+      "name": "Patentics 专利检索与分析",
+      "vendor": "Patentics",
+      "icon": "🔬",
+      "category": "调研分析",
+      "summary": "专利检索 / 权利要求 / 法律状态 / 技术分析",
+      "description": "连接 Patentics 官方 MCP，查询专利著录项、摘要、权利要求和法律状态，支持语义检索、布尔检索及专利分析。需自行注册并提供 API Key，按工具与账号额度计费；数据使用范围以服务协议及账号权益为准，不授予额外数据转售或再分发许可。已完成连接、21 个工具发现及单次专利摘要查询验收，其余工具未逐项实测；专利地图等高级分析需配套 Skill。结果供研究参考，正式使用时应核对权威专利公报和登记信息。本卡片由 DSH 社区维护。",
+      "tags": [
+        "Patentics",
+        "专利",
+        "知识产权",
+        "研发情报",
+        "API Key",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://www.patentics.com/mcph/",
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "apikey",
+        "credentialName": "Patentics API Key",
+        "credentialPlaceholder": "请输入 Patentics API Key",
+        "credentialDescription": "在 Patentics 我的账户生成，原样填写，不加 Bearer 前缀。仅在本机填写，查询按账号额度计费。",
+        "credentialHelpUrl": "https://www.patentics.com/mcph/",
+        "credentialHelpLabel": "查看 Patentics 接入指南"
+      },
+      "servers": [
+        {
+          "serverKey": "patentics",
+          "serverName": "patentics",
+          "transport": "streamable-http",
+          "url": "https://www.patentics.com/mcps/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查找固态电池相关专利",
+          "server": "patentics",
+          "text": "检索固态电池电解质相关专利。先确认本次工具与费用并取得额度授权，再执行一次语义检索；仅整理前3条标题、公开号和摘要，保留来源及缺失字段。不重试、不翻页、不追加详情或下载，不将结果视为新颖性或侵权结论。"
+        },
+        {
+          "title": "查看一件专利的摘要",
+          "server": "patentics",
+          "text": "查询专利 CN106257978A 的摘要。先核对工具参数及费用并取得本次调用授权，仅调用 get_patent_abstract 一次；列出公开号、返回的标题和摘要，未返回字段如实注明。不追加其他查询或全文下载。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "patsnap",
       "name": "智慧芽专利与文献",
       "vendor": "PatSnap / 智慧芽",
@@ -3965,6 +5157,52 @@
           "title": "调研科学文献",
           "text": "使用智慧芽 MCP 检索我指定主题的科学文献，按时间和相关性整理研究方向、主要结论与来源链接",
           "server": "patsnap"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "pharmacodia-drug-data",
+      "name": "药渡 · 药物研发数据",
+      "vendor": "药渡（Pharmacodia）",
+      "icon": "💊",
+      "category": "调研分析",
+      "summary": "药物研发 / 中国注册与批准 / 医药交易",
+      "description": "连接药渡官方药物数据 MCP，查询全球药物研发摘要与详情、中国注册申报、NMPA 批准及医药交易信息。使用本人或企业授权范围内的药渡 API Key，按工具调用预扣积分；实际价格、返还与有效期以服务目录及账号规则为准。数据用于内部查询分析；对外有限引用须注明“药渡”，未经书面许可不得转售、系统性再分发、批量重建数据库或境外持久化存储；应避免查询数据用于客户端模型训练。已按用户提供的结果确认连接、8 个工具发现及一次伊布替尼药物检索通过，其余 7 个工具尚未逐项验收。保留来源、日期口径与缺失字段；不用于临床诊疗。此卡片仅接入药物服务，不包含其他药渡服务。",
+      "tags": [
+        "药渡",
+        "Pharmacodia",
+        "医药研发",
+        "医药交易",
+        "NMPA",
+        "API Key",
+        "按量计费"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://open.pharmacodia.com/",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "药渡 API Key",
+        "credentialPlaceholder": "填写 API Key，不加 Bearer 前缀",
+        "credentialDescription": "使用药渡账号登录开放平台并同意服务协议，在个人中心 → API 密钥创建 Key；仅在本机填写。调用按工具价格扣减账号积分，服务协议：https://open.pharmacodia.com/legal#terms。",
+        "credentialHelpUrl": "https://open.pharmacodia.com/docs/quick-start",
+        "credentialHelpLabel": "药渡官方接入指南"
+      },
+      "servers": [
+        {
+          "serverKey": "yd-drug",
+          "serverName": "pharmacodia_drug_data",
+          "transport": "streamable-http",
+          "url": "https://open.pharmacodia.com/mcp/yd-drug"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询伊布替尼研发摘要",
+          "server": "yd-drug",
+          "text": "使用 yd_drug_search 查询伊布替尼（ibrutinib）的药物摘要。先核对真实 Schema，以 drugSearchQuery 对象传入 question、drug_name=[\"ibrutinib\"]、page=1。只执行一次检索，展示中英文名、全球与中国最高研发状态、原研公司和主要靶点，注明数据来自药渡。区分批准日期与数据更新时间，未返回的字段如实标为缺失；不自动调用详情、不翻页，不把药物状态摘要解释为当前完整适应症批准范围。"
         }
       ]
     },
@@ -4613,6 +5851,59 @@
     },
     {
       "schemaVersion": 1,
+      "id": "quandashi-trademark",
+      "name": "权大师商标查询",
+      "vendor": "权大师",
+      "icon": "🔎",
+      "category": "法律合规",
+      "summary": "商标检索 / 公告查询 / 全球商标数据",
+      "description": "通过权大师 MCP 查询账号授权范围内的中国及全球商标、公告、尼斯商品与服务分类，支持品牌检索和知识产权研究。需开通权大师 AppKey，费用及数据使用范围以账号权益和服务协议为准，不授予额外转售或再分发许可。已确认23个工具发现及一次尼斯分类查询运行验收通过，其余工具尚未逐项验收。档案和案件工具可能涉及客户数据或写入，须按用户授权使用。结果供研究与人工复核，不保证商标注册结果。本卡片由 DSH 社区维护。",
+      "tags": [
+        "权大师",
+        "Quandashi",
+        "商标",
+        "知识产权",
+        "国内数据服务",
+        "Bearer Token"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://www.quandashi.com/data-ai/index.html",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "权大师 AppKey",
+        "credentialPlaceholder": "请输入权大师发放的 AppKey",
+        "credentialDescription": "仅在本机填写原始 AppKey，不加 Bearer 前缀；DSH 自动使用 Authorization: Bearer。权限和计费以已开通服务为准。",
+        "credentialHelpUrl": "https://www.quandashi.com/data-ai/index.html",
+        "credentialHelpLabel": "查看权大师数据与AI服务"
+      },
+      "servers": [
+        {
+          "serverKey": "ipmaster_platform",
+          "serverName": "ipmaster_platform",
+          "transport": "streamable-http",
+          "url": "https://ai.quandashi.com/mcp/ipmaster_platform",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询计算机软件相关商品与服务分类",
+          "server": "ipmaster_platform",
+          "text": "查询“计算机软件”相关的尼斯商品／服务分类，按实际返回列出项目名称、类别、类似群和编码，区分商品与软件服务。未返回的数据版本注明缺失，不把响应 schema_version 当作尼斯分类版次。先核对工具费用并按我的授权额度执行，不追加查询、不下载、不读取或修改客户档案。"
+        },
+        {
+          "title": "检索华为在中国的商标",
+          "server": "ipmaster_platform",
+          "text": "检索中国商标中名称包含“华为”的记录，仅查看首页前3条，列出商标名称、申请号、类别、公开法律状态及数据时间；没有返回的字段注明缺失。先核对工具和费用，按我授权的额度执行，不翻页、下载或修改档案，不将检索结果视为可注册结论。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "qveris-capability-network",
       "name": "QVerisMCP",
       "vendor": "QVeris",
@@ -5071,6 +6362,62 @@
           }
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "shangqi-industry-data",
+      "name": "上奇产业通",
+      "vendor": "上奇产业通",
+      "icon": "🏭",
+      "category": "调研分析",
+      "summary": "产业链图谱 / 区域产业研究",
+      "description": "连接上奇产业通产业数据服务，支持产业链图谱及区域产业研究。已确认连接与 18 个工具发现，并依据用户提供的 DSH 执行结果完成“新能源汽车”产业链图谱单次查询验收；其余工具尚未逐项实测。本次图谱未返回重点企业列表，未标注原始数据来源、统计口径或更新频率。使用需账号授权，费用以服务商套餐为准。本卡片由 DSH 社区维护，并非上奇官方产品。 服务条款未公开，尚未核验；本目录仅提供连接配置，不赋予额外数据使用权。",
+      "tags": [
+        "上奇",
+        "产业通",
+        "国内数据",
+        "产业链",
+        "区域研究",
+        "API Key",
+        "授权服务"
+      ],
+      "homepage": "https://www.chanyedata.com/",
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "Authorization",
+        "credentialName": "上奇 MCP API Key",
+        "credentialPlaceholder": "仅在本机输入上奇 MCP Key",
+        "credentialDescription": "按本次后台配置，将完整 Key 作为 Authorization 请求头值发送，不额外添加 Bearer 前缀。请确认 Key 已开通此服务入口；不要将 Key 粘贴到对话或 URL。",
+        "credentialHelpLabel": "上奇产业可信数据空间",
+        "credentialHelpUrl": "https://www.chanyedata.com/"
+      },
+      "servers": [
+        {
+          "serverKey": "shangqi-industry-data",
+          "serverName": "shangqi_industry_data",
+          "url": "https://api.chanyedata.com/mcp/3d1eed666d38dc6db60bd0395156006b/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "了解新能源汽车产业链",
+          "text": "查询“新能源汽车”的产业链图谱，整理主要上下游环节及层级关系。先核对账号权益与费用，获确认后仅查询一次，不自动重试或追加企业查询；未返回的企业名单、数据来源和更新时间标为未知。",
+          "server": "shangqi-industry-data"
+        },
+        {
+          "title": "准备苏州产业链长短板分析",
+          "text": "根据上奇已加载的工具说明，为“苏州市新能源汽车产业链长短板”制定最小查询方案，列出需要的产业与区域参数。先说明预计调用次数和费用，等待确认后再执行；不查询联系人、不自动批量导出，不把产业覆盖数量直接等同于竞争优势。",
+          "server": "shangqi-industry-data"
+        }
+      ],
+      "probeCheckedAt": 1794808903000
     },
     {
       "schemaVersion": 1,
@@ -5719,6 +7066,61 @@
     },
     {
       "schemaVersion": 1,
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "probeCheckedAt": 1797601200000,
+      "id": "tradesparq-trade-data",
+      "name": "外贸公社 · 贸易数据",
+      "vendor": "外贸公社 Tradesparq",
+      "icon": "https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector-registry/401c6bc8c6cfbc4da7aa96d5a00236af39548bf0/assets/tradesparq-trade-data.png",
+      "category": "调研分析",
+      "summary": "海关贸易 / 进出口趋势 / 供应链研究",
+      "description": "运行验收通过。已确认 OAuth 授权并发现 19 个工具。按 HS 编码前缀统计单月交易记录数和采购商数量的业务查询通过。交易明细、贸易趋势和企业画像等其余 17 个工具尚未验收。查询前需通过支持 MCP 资源读取的客户端核对参数枚举。统计范围受账号数据源权限限制，费用和数据使用范围以订阅及服务协议为准，不代表可免费查询或转售数据。",
+      "tags": [
+        "外贸公社",
+        "Tradesparq",
+        "国内服务商",
+        "全球贸易",
+        "海关数据",
+        "OAuth",
+        "付费服务"
+      ],
+      "homepage": "https://opens.tradesparq.com/public/",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://mcp.tradesparq.com",
+        "scope": "openid profile offline_access",
+        "clientName": "DeepSeek Harness - Tradesparq MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "tradesparq-trade-data",
+          "serverName": "tradesparq_trade_data",
+          "url": "https://mcp.tradesparq.com/mcp/data-search",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询静止式变流器贸易概况",
+          "text": "查询 2025 年 12 月 HS 编码前缀 850440 的交易记录数和采购商数量。先说明请求次数与费用并取得确认。遵循会话规约，通过 MCP 资源读取 resource://params/enums.json，核对统计指标、数据源、国家和 HS 编码要求。无法读取或参数不支持时停止并说明。只做一次汇总，列明时间、单位、账号实际覆盖范围和服务端调整，不查明细或联系人，不导出、不重试。",
+          "server": "tradesparq-trade-data"
+        },
+        {
+          "title": "查看美国进口月度趋势",
+          "text": "查看 2025 年美国 HS 8504 相关产品的进口月度趋势。先核对实际支持的国家、商品编码、日期范围和统计单位；若无法读取服务要求的参数枚举，停止查询并说明。按可比口径展示月份、指标与缺失项，不追加企业或联系人查询；收费调用前确认。",
+          "server": "tradesparq-trade-data"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "tushare",
       "name": "TuShare",
       "vendor": "TuShare 社区",
@@ -5741,7 +7143,8 @@
       "auth": {
         "mode": "api-key",
         "credentialDescription": "TuShare Token 仅保存在 DSH 本机，并注入本地 MCP 进程。",
-        "credentialHelpLabel": "查看 TuShare MCP 项目说明",
+        "credentialHelpLabel": "如何获取 TuShare Token",
+        "credentialHelpUrl": "https://tushare.pro/document/1?doc_id=39",
         "credentialFields": [
           {
             "key": "token",
@@ -5969,6 +7372,67 @@
     },
     {
       "schemaVersion": 1,
+      "id": "variflight-aviation-data",
+      "name": "飞常准航空数据",
+      "vendor": "飞常准（VariFlight）",
+      "icon": "✈️",
+      "category": "调研分析",
+      "summary": "航班动态 / 中转方案 / 机场天气 / 实时位置 / 机票价格",
+      "description": "运行验收通过：API Key 连接、9 个工具发现、免费日期及 PEK 机场天气单次业务查询已通过；2026-11-15 天气查询实际扣费 10 积分。本次验证范围为 API Key 接入、工具发现及日期与机场天气查询；其他收费工具尚未验收。接入飞常准官方 Aviation MCP，使用飞友 AI 开放平台 API Key 查询航班动态、直飞与中转方案、航班舒适度、航空器实时位置、机场天气和机票价格。远程服务按工具调用计费，协议层调用与 getTodayDate 免费；实际费用、数据范围和限额以飞常准控制台为准。在任何可能产生费用的查询前应先说明工具、预计调用次数和费用并等待用户确认。",
+      "tags": [
+        "飞常准",
+        "VariFlight",
+        "航班",
+        "机场",
+        "航空",
+        "出行",
+        "API Key",
+        "官方 MCP"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://mcp.variflight.com/docs/aviation",
+      "probeStatus": "pass",
+      "probeCheckedAt": 1794712873498,
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "X-API-Key",
+        "credentialName": "飞友 AI 开放平台 API Key",
+        "credentialPlaceholder": "请输入 ai.variflight.com 控制台 API Key",
+        "credentialDescription": "在 https://ai.variflight.com/keys 获取；凭据仅保存在 DSH 本机。业务查询按次计费，initialize、tools/list 与 getTodayDate 免费。",
+        "credentialHelpLabel": "查看飞常准接入文档"
+      },
+      "servers": [
+        {
+          "serverKey": "variflight-aviation",
+          "serverName": "variflight_aviation_data",
+          "url": "https://ai.variflight.com/servers/aviation/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "免费验证连接",
+          "text": "仅调用飞常准 Aviation MCP 的免费 getTodayDate 工具一次，参数为空，返回实际日期结果。不要调用航班、机场天气、票价等收费工具；如失败请如实说明，不自动重试，也不用系统日期代替。",
+          "server": "variflight-aviation"
+        },
+        {
+          "title": "查看指定航班动态",
+          "text": "使用飞常准 Aviation MCP 查询明天 MU5102 的航班动态。先调用免费的 getTodayDate 确定日期，再说明将使用的收费工具、参数和预计调用次数；等待我确认后再执行查询，并标注查询时间、数据来源和可用性限制。",
+          "server": "variflight-aviation"
+        },
+        {
+          "title": "比较沪京直飞方案",
+          "text": "使用飞常准 Aviation MCP 比较明天从上海到北京的直飞航班，关注起降机场、计划时间、准点和舒适度。先列出所需工具、参数、预计调用次数和可能费用；等待我确认后再查询，对大量结果使用 summary 和合理的 limit，不连续翻页。",
+          "server": "variflight-aviation"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "vercel",
       "name": "Vercel",
       "vendor": "Vercel",
@@ -6011,6 +7475,126 @@
           "title": "检查最近部署",
           "text": "使用 Vercel MCP 查看我最近的部署、状态和错误摘要；不要重新部署或修改项目设置",
           "server": "vercel"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "id": "wanfang-literature-data",
+      "name": "万方学术文献",
+      "vendor": "万方数据",
+      "icon": "📚",
+      "category": "调研分析",
+      "summary": "中文文献检索 / 学术资料 / 引文研究",
+      "description": "通过万方数据官方 MCP，使用本人账号 OAuth 授权检索中文学术文献。已完成授权连接、2 个工具发现和一次文献元数据检索验收，支持以自然语言查找文献并整理题录。全文下载尚未验收，检索及下载的费用、可用文献范围以账号权益和万方服务规则为准。默认示例只检索元数据，不自动下载全文或批量导出；不共享账号、不授予额外文献使用许可。本卡片由 DSH 社区维护，并非万方官方产品。",
+      "tags": [
+        "万方数据",
+        "国内数据",
+        "OAuth",
+        "授权订阅"
+      ],
+      "homepage": "https://ai.wfdata.com/",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://my.wfdata.com/auth",
+        "scope": "read",
+        "clientName": "DeepSeek Harness - Wanfang MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "wanfang-literature-data",
+          "serverName": "wanfang_literature_data",
+          "url": "https://api.wfdata.com/mcp/wf-search-download",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "检索储能领域中文文献",
+          "text": "检索 2023—2025 年关于钠离子电池储能的中文文献，最多返回 5 条，列出标题、作者、年份、文献类型及来源链接。仅查询元数据，不下载全文；如需收费请先说明并等待确认。",
+          "server": "wanfang-literature-data"
+        },
+        {
+          "title": "比较两类碳捕集研究",
+          "text": "分别检索直接空气捕集和燃烧后碳捕集的中文文献，各取最近可得的 3 条，按标题与摘要说明研究方向差异，注明来源。只使用可访问的元数据，不下载全文，不将摘要推断当作全文结论；如需收费先确认。",
+          "server": "wanfang-literature-data"
+        }
+      ],
+      "probeCheckedAt": 1794742349000
+    },
+    {
+      "schemaVersion": 1,
+      "id": "weathercn-weather-data",
+      "name": "华风爱科 · 气象数据",
+      "vendor": "华风爱科气象科技（北京）有限公司",
+      "icon": "🌦️",
+      "category": "调研分析",
+      "summary": "实况天气 / 逐日与逐小时预报 / 预警 / 空气质量",
+      "description": "通过华风爱科官方 Python MCP 程序查询天气、预报、预警、空气质量和生活指数。标准版使用本人应用的 openAPI Key，与 REST API 共用额度；需按官网要求注册、实名认证并创建应用。免费额度仅限经审核许可载体内的内部测试与业务评估，生产、对公众服务或商业用途需另签书面合同。数据来源须标注华风爱科，不共享账号、不转售数据。标准版不包含需要 JV Key 的台风、天文及潮汐权限；工具显示不等于账号已获权限。程序固定为 0.3.4，需 DSH 主机可运行 uvx；已禁用 VS Code 规则自动写入。本机工具发现及用户提供的 DSH 清单均为 19 个工具；用户报告的一次北京实况查询通过，其余 18 个工具未逐项验收。验收中降水量字段缺失，风速与摘要风力等级口径不一致，使用时须保留缺失值并核对原始字段。",
+      "tags": [
+        "华风爱科",
+        "WeatherCN",
+        "天气",
+        "气象预警",
+        "API Key",
+        "stdio"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://platform.weathercn.com/doc/mcp.html",
+      "auth": {
+        "mode": "api-key",
+        "credentialName": "华风爱科 openAPI Key",
+        "credentialDescription": "在官方平台注册并实名认证，在应用管理获取标准版 Key。无需独立 MCP Key；由本机程序通过环境变量读取。免费配额仅用于内部业务评估。",
+        "credentialHelpUrl": "https://platform.weathercn.com/doc/resources/mcp-config.html",
+        "credentialHelpLabel": "官方 MCP 配置指南",
+        "credentialFields": [
+          {
+            "key": "openapiKey",
+            "label": "openAPI Key",
+            "placeholder": "仅在本机填写 Key",
+            "required": true,
+            "secret": true
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "weatherwork",
+          "serverName": "weathercn_weather_data",
+          "transport": "stdio",
+          "command": "uvx",
+          "args": [
+            "--python",
+            "3.12",
+            "--default-index",
+            "https://pypi.org/simple",
+            "--from",
+            "weatherwork-consumer-mcp==0.3.4",
+            "weatherwork-consumer-mcp"
+          ],
+          "env": {
+            "WEATHERWORK_SKIP_VSCODE_AUTO_SYNC": "1"
+          },
+          "credentialBindings": {
+            "WEATHERCN_OPENAPI_KEY": "openapiKey"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询北京实况天气",
+          "server": "weatherwork",
+          "text": "使用 get_current_weather 查询北京市当前实况天气，location=\"北京市\"、language=\"zh-cn\"、units=\"metric\"。仅调用该 MCP 工具一次；该工具可能在内部请求地点解析、实况、逐小时预报与预警，不将一次 MCP 调用等同于一次 API 额度。报告实际返回地点、观测时间、温度与单位、天气状况及缺失字段，标注数据来自华风爱科；不自动追加其他 MCP 工具调用。降水量为 null 应标记缺失，不作为零值；has_precip=false 仅表示当前降水标志。若风速与摘要风力等级冲突，应明确披露而不自行合并。"
         }
       ]
     },
@@ -6358,6 +7942,165 @@
           "title": "检查文档权限",
           "text": "使用 WPS 云文档 MCP 查看我指定文件的元信息和当前权限；未经我确认，不要新增、删除或修改任何权限",
           "server": "wps-docs"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "xiangke-futures",
+      "name": "享科 · 期货数据",
+      "vendor": "享科",
+      "icon": "📊",
+      "category": "金融投资",
+      "summary": "期货行情 / 基差仓单 / 持仓席位 / 研报资讯",
+      "description": "连接享科官方 MCP，通过超7汇微信扫码授权查询期货与期权行情、基差仓单、持仓席位、研报资讯、财经日历及交易所公告，并获取行情技术、资金持仓、研报观点和资讯事件四类结构化数据包。使用本人账号，权限及费用以账号规则为准。建议使用 MCP连接器 v0.2.120 或更新版本完成 OAuth 授权。已发现21个工具；依据用户回传结果，螺纹钢行情技术单次业务查询运行验收通过，其余20个工具尚未验收。需保留交易所、实际合约、数据日期、窗口和缺失项，快照不等于实时行情。数据使用遵守超7汇服务协议，不附带再分发权，结果不构成投资建议。",
+      "tags": [
+        "享科",
+        "超7汇",
+        "国内数据",
+        "期货",
+        "期权",
+        "基差",
+        "持仓",
+        "研报",
+        "OAuth",
+        "金融数据"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://xkesoft.com/agent/",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://jysda.cn",
+        "scope": "mcp:ai-interpret",
+        "clientName": "DeepSeek Harness - Xiangke MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "xiangke-futures",
+          "serverName": "xiangke-futures",
+          "transport": "streamable-http",
+          "url": "https://xkesoft.com/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看螺纹钢行情与技术面",
+          "server": "xiangke-futures",
+          "text": "查询螺纹钢最新可用的行情与技术面，仅调用一次 futures_ai_interpret_get_market。列明交易所、实际主力合约、数据截止日、K线与基差窗口，并概括MACD和BOLL返回值；快照日期未提供时说明缺失，不推断实时价格。执行前确认账号额度，不追加其他查询。"
+        },
+        {
+          "title": "了解螺纹钢机构研报观点",
+          "server": "xiangke-futures",
+          "text": "查询螺纹钢最新可用的机构研报观点，仅调用一次 futures_ai_interpret_get_reports。按返回内容整理观点、多空分布、样本范围与日期；区分机构观点和事实，保留来源及缺失项，不给出买卖指令。执行前确认账号额度，不追加行情或其他查询。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "xydc-amazon-data",
+      "name": "西柚洞察 · 亚马逊运营数据",
+      "vendor": "西柚洞察",
+      "icon": "🔎",
+      "category": "调研分析",
+      "summary": "ASIN 商品 / 关键词 / 广告流量 / 类目研究",
+      "description": "连接西柚洞察官方 MCP，查询 Amazon 商品、关键词、广告流量、销量趋势和类目竞争数据，辅助选品、Listing 优化及广告研究。使用本人账号的 MCP Token，按 Credit 和账号权益调用；公测赠送额度及收费以控制台为准。保留站点、统计周期、指标口径和缺失值，不将估算指标当作官方成交数据。服务协议限定组织内部业务分析，对外报告、转售或再分发需另行取得授权。已确认连接及 62 个工具发现；业务验收仅覆盖美国站单个关键词的一次周快照查询，其余工具尚未逐项验收。",
+      "tags": [
+        "西柚洞察",
+        "Amazon",
+        "跨境电商",
+        "关键词",
+        "Bearer Token",
+        "按量计费"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://platform.xydc.com/",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "西柚洞察 MCP Token",
+        "credentialPlaceholder": "填写 MCP Token，不加 Bearer 前缀",
+        "credentialDescription": "在西柚洞察数据开放平台控制台创建 MCP Token，与 OpenAPI Key 区分；凭据仅在本机填写。",
+        "credentialHelpUrl": "https://platform.xydc.com/docs/mcp-access",
+        "credentialHelpLabel": "官方 MCP 接入指南"
+      },
+      "servers": [
+        {
+          "serverKey": "xydc-mcp",
+          "serverName": "xydc-mcp",
+          "transport": "streamable-http",
+          "url": "https://mcp.xydc.com/mcp"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "了解猫咪饮水机关键词需求",
+          "server": "xydc-mcp",
+          "text": "查询美国 Amazon 关键词 cat water fountain 最新可用周的搜索需求、竞争度与 CPC。先核对该工具参数和费用并确认预算，再执行一次关键词基础查询；注明统计周期、指标口径和缺失值，不追加其他查询。"
+        },
+        {
+          "title": "查看一款猫咪饮水机的商品资料",
+          "server": "xydc-mcp",
+          "text": "查看美国 Amazon 商品 B0FPFZ7XFJ 的基础资料，说明实际返回的商品名称、价格和可用指标。先核对单次费用并确认预算，再执行一次查询；注明站点、币种、数据日期和缺失项，不自动生成类目洞察资源或追加详情。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "yicai-zhicheng-city-data",
+      "name": "新一线城市数据库",
+      "vendor": "第一财经新一线城市研究所",
+      "icon": "🏙️",
+      "category": "调研分析",
+      "summary": "城市指标 / 城市魅力指数 / 跨城比较 / 产业研究与报告",
+      "description": "连接第一财经新一线城市研究所的城市数据库，查询城市经济、人口就业、公共服务、城市魅力指数、产业指标与研究报告，支持跨城市比较及产业研究。使用个人接入密钥，首次接入需在官方页面提交申请；权限、可用数据和费用以账号规则为准，单次价格尚未核实。结果应保留指标定义、单位、来源、实际统计期及榜单版本；受限数值与缺失值分开说明，不推算受限数据，不把局部企业样本视为全行业。已发现 25 个工具，杭州市城市画像单次运行验收通过，其余 24 个工具尚未逐项验收。服务条款未公开，尚未核验。",
+      "tags": [
+        "国内数据",
+        "第一财经",
+        "知城",
+        "zhicheng",
+        "城市研究",
+        "城市魅力指数",
+        "人口就业",
+        "产业数据"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://www.datayicai.com/city-data/mcp",
+      "probeStatus": "pass",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "新一线城市数据库接入密钥",
+        "credentialPlaceholder": "填写接入密钥，不加 Bearer 前缀",
+        "credentialDescription": "登录官方 MCP 接入指南申请个人密钥，仅在本机填写。费用与权限以账号规则为准。",
+        "credentialHelpUrl": "https://www.datayicai.com/city-data/mcp",
+        "credentialHelpLabel": "获取接入密钥与官方指南"
+      },
+      "servers": [
+        {
+          "serverKey": "zhicheng",
+          "serverName": "zhicheng",
+          "transport": "streamable-http",
+          "url": "https://www.datayicai.com/mcp/zhicheng"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看杭州市城市画像",
+          "server": "zhicheng",
+          "text": "使用新一线城市数据库查询杭州市的城市基础画像，先核对账号额度及计费规则；列出可用经济、人口与公共服务指标，逐项注明单位、实际统计期和来源。区分受限与缺失数据，不推算受限数值，不追加企业明细或下载。"
+        },
+        {
+          "title": "比较杭州与南京的城市指标",
+          "server": "zhicheng",
+          "text": "使用新一线城市数据库比较杭州市与南京市的经济和人口指标。先核对可用指标定义、共同统计期及账号额度，再进行比较；保留来源、单位和统计期，榜单版本与事实年份分开说明。没有同口径数据就注明不可比较，不用不同年份拼接排名。"
         }
       ]
     },
@@ -6735,6 +8478,215 @@
               "description": "查询交易日范围。"
             }
           ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "zerone-private-equity",
+      "name": "执中",
+      "vendor": "执中 ZERONE",
+      "icon": "https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector-registry/3c1c360f86dd509e6bf232319afc9814bd9c3b61/assets/zerone-private-equity.png",
+      "category": "金融投资",
+      "summary": "私募股权、并购、产业链、REITs",
+      "description": "连接执中高质量可信金融数据，覆盖科技企业、LP、GP、基金及管理人，跟踪LP出资、投融资、并购、IPO 及退出等各类交易事件，支持主体画像、产业赛道研究、资金链路分析及预测与匹配。 验收仅覆盖数据表目录读取和一次基础数据查询。服务条款未公开，尚未核验。",
+      "tags": [
+        "执中",
+        "ZERONE",
+        "股权投资",
+        "投融资",
+        "并购",
+        "LP",
+        "GP",
+        "基金",
+        "企业专利"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://www.zerone.com.cn/products/mcp",
+      "auth": {
+        "mode": "api-key",
+        "credentialName": "执中 API Key",
+        "credentialDescription": "填写在执中接入平台申请的 API Key。查询权限、额度和费用以执中账号及套餐为准。",
+        "credentialHelpLabel": "前往执中接入平台获取 API Key",
+        "credentialHelpUrl": "https://ai.zerone.com.cn/",
+        "credentialFields": [
+          {
+            "key": "apiKey",
+            "label": "执中 API Key",
+            "placeholder": "填写执中 API Key",
+            "description": "填写在执中接入平台申请的 API Key。查询权限、额度和费用以执中账号及套餐为准。",
+            "required": true,
+            "secret": true
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "pe",
+          "serverName": "zerone_pe",
+          "transport": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "--legacy-peer-deps",
+            "--registry=https://registry.npmjs.org",
+            "--package=dsh-mcp-connector@0.2.110",
+            "dsh-zerone-mcp-bridge",
+            "--service",
+            "pe"
+          ],
+          "credentialBindings": {
+            "ZERONE_API_KEY": "apiKey"
+          }
+        },
+        {
+          "serverKey": "base",
+          "serverName": "zerone_base",
+          "transport": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "--legacy-peer-deps",
+            "--registry=https://registry.npmjs.org",
+            "--package=dsh-mcp-connector@0.2.110",
+            "dsh-zerone-mcp-bridge",
+            "--service",
+            "base"
+          ],
+          "credentialBindings": {
+            "ZERONE_API_KEY": "apiKey"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询机构出资人画像",
+          "server": "pe",
+          "text": "查询全国社保基金的LP画像及基金出资情况"
+        },
+        {
+          "title": "分析投资机构管理基金",
+          "server": "pe",
+          "text": "分析红杉中国管理的基金及其项目投资情况"
+        },
+        {
+          "title": "筛选近期融资企业",
+          "server": "pe",
+          "text": "筛选上海人工智能赛道近期获得融资的科技企业"
+        },
+        {
+          "title": "查询融资概率和潜在投资机构",
+          "server": "pe",
+          "text": "查询立芯软件的融资概率，并匹配潜在投资机构"
+        }
+      ],
+      "toolsSnapshot": [
+        {
+          "serverKey": "pe",
+          "serverName": "zerone_pe",
+          "tools": [
+            {
+              "name": "model_financing_probability",
+              "description": "查询项目公司的融资概率预测模型。\n\n    【使用场景】用户想了解某个项目公司未来获得融资的可能性，或对比多家公司的融资潜力。\n    【前置条件】建议先用 entity_search 确认标准公司名称和类型。\n    【支持类型】COMPANY（项目公司）、PREIPO（拟上市）、LISTED（上市公司）、NEEQ（新三板）。\n\n    Args:\n        entity_name: 公司名称，如\"字节跳动\"、\"美团\"。数据库中存储的是标准全称，若用户提供的是简称，建议先用 entity"
+            },
+            {
+              "name": "model_company_match_gp",
+              "description": "为指定项目公司匹配潜在适合出资的投资机构。\n\n    【使用场景】用户想知道某个项目公司适合找哪些投资机构融资，或分析某家公司的潜在投资方列表。\n    【前置条件】建议先用 entity_search 确认项目公司的标准全称。\n\n    Args:\n        company_name: 项目公司名称，如\"字节跳动\"。数据库中存储的是标准全称，简称需先用 entity_search 确认。\n        page: 页码，从 1 开始，默认 1。\n        page_size: 每"
+            },
+            {
+              "name": "entity_financial_list",
+              "description": "查询上市或拟上市公司的财务数据列表（分页）。\n\n    【使用场景】用户想查看某家上市公司的历史财务指标（营收、利润、资产负债等）。\n    【前置条件】建议先用 entity_search 确认标准名称和类型。\n    【市场路由】market 留空时，后端根据权威上市证券表识别并查询全部上市标识；指定 market 时查询该市场下的全部标识。\n    【支持范围】A 股、新三板和拟上市公司沿用原 OpenAPI；港股和美股使用 ZPE MySQL 数据源。\n    【金额展示】港股和美股记录"
+            },
+            {
+              "name": "entity_profile",
+              "description": "查询实体的综合画像（全景档案）。\n\n    【使用场景】用户想了解某个机构/公司/基金的完整信息，如\"红杉中国投资了哪些公司\"、\n    \"字节跳动的融资历史\"、\"某家基金的规模和管理人\"等。此工具聚合了多个数据源，一站式返回。\n    【前置条件】建议先用 entity_search 确认标准名称和类型，类型正确可大幅提升查询准确性。\n    【支持类型】8 种业务类型：GP（投资机构）、FUND（基金）、LP（出资方）、COMPANY（项目公司）、\n    FUND_MANAGER（基金管理"
+            },
+            {
+              "name": "entity_search",
+              "description": "实体模糊搜索 — 所有涉及名称查询的前置步骤。\n\n    【使用场景】用户提供简称/别称（如\"红杉\"、\"字节\"）、拼写不确定、或名称有歧义时，\n    先调用此工具获取标准全称和实体类型，再代入其他工具进行精确查询。\n    【为什么必须先用】数据库中存储的是标准全称（如\"红杉资本中国基金\"而非\"红杉中国\"），\n    直接使用简称可能导致查询无结果或结果不准确。\n\n    【支持类型】8 种业务实体类型，以及工商兜底类型：\n    - GP：投资机构（如红杉资本、高瓴资本）\n    - FUN"
+            },
+            {
+              "name": "get_available_tables",
+              "description": "获取当前可查询的数据表列表。\n\n    【使用场景】通用数据查询的第一步。当用户的问题无法通过业务专题工具（entity_profile 等）\n    直接回答时，先调用此工具了解有哪些表可用，再决定用哪张表进行 execute_query/execute_aggregate_query。\n\n    【为什么是第一步】此工具返回的表列表已包含每张表的描述和适用场景，帮助你快速判断\n    \"该用 company 表还是 company_financing 表\"。一个复合问题可能需要多个数据集；不"
+            },
+            {
+              "name": "get_table_schema",
+              "description": "获取指定数据表的字段结构、类型、可筛选性和允许的操作类型。\n\n    【使用场景】通用数据查询的第二步。在确定要查哪张表后，调用此工具确认：\n    1. 目标表有哪些字段可用\n    2. 每个字段是什么类型（string/date/decimal/int/array）\n    3. 每个字段支持哪些操作（equal/like/range/list_or）\n    4. 字段的中文映射名（用于向用户展示）\n\n    【前置条件】table_name 必须从 get_available_tabl"
+            },
+            {
+              "name": "execute_query",
+              "description": "执行单表结构化查询（列表/明细查询）。\n\n    【使用场景】当业务专题工具无法满足需求时，使用此工具进行任意筛选、排序、分页查询。\n    典型场景：按多个条件组合筛选（如\"2023年北京人工智能赛道获融资的公司\"）、\n    获取特定字段列表（如\"只返回公司名称和融资轮次\"）、分页浏览大量数据。\n\n    【分页限制】每页最多 50 条，仅支持访问排序后的前 500 条结果，最大页数随 pageSize 变化。\n    翻页时递增 page，并保持筛选条件、排序和 pageSize 一致。根"
+            },
+            {
+              "name": "execute_aggregate_query",
+              "description": "执行聚合查询（统计/分析）。\n\n    【使用场景】适用于所有统计、分析、汇总类需求，典型场景：\n    - 整体统计：\"总共有多少条记录\"、\"总托管行规模\"、\"整体平均值\"\n    - 按维度统计数量：\"各赛道有多少家公司\"、\"各省份有多少支基金\"\n    - 按维度求和/平均：\"各省份基金的平均规模\"、\"各投资机构累计投资金额\"\n    - 按维度求最大/最小：\"每个赛道最新的融资日期\"\n    - 去重计数：\"每个投资机构投资了多少家不同公司\"\n    - 按时间趋势：\"近年融资事件数量走"
+            }
+          ]
+        },
+        {
+          "serverKey": "base",
+          "serverName": "zerone_base",
+          "tools": [
+            {
+              "name": "get_patent_info",
+              "description": "查询企业专利信息。\n\n    【使用场景】用户想了解某家企业的专利数量、专利名称、申请号、公告号、专利类型与法律状态。\n    【前置条件】建议先用 entity_search 确认企业工商全称，再用全称调用本工具，避免同名误配。\n    【返回口径】最多返回 100 条，按公开（公告）日期倒序；总数超过 100 时返回「提示」说明已截断。\n    工具成功执行但无记录时，视为该企业暂无专利记录，是有效结论。\n\n    Args:\n        searchKey: 企业名称，建议使用工商全称"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "zoodata-commerce-data",
+      "name": "ZooData · 电商市场数据",
+      "vendor": "ZooData",
+      "icon": "📊",
+      "category": "调研分析",
+      "summary": "Amazon 类目画像 / 市场趋势 / 价格与竞争分析",
+      "description": "连接 ZooData 官方 MCP，使用 API Key 查询电商市场数据。当前未标记弃用的市场分析工具覆盖美国 Amazon 类目画像、历史趋势、价格与评分分布、品牌及卖家集中度等，适合选品和竞品研究。全市场规模与最多100个商品的领先样本指标需分别解读，并保留统计日期、币种、覆盖范围及缺失值。调用按账号套餐和平台规则计费；发现工具不代表全部工具可用。第三方内容使用受来源平台及 ZooData 服务条款约束。 已确认连接与47个工具发现；业务验收仅覆盖美国单个类目的一次市场画像查询，其余工具尚未验收。",
+      "tags": [
+        "ZooData",
+        "Amazon",
+        "跨境电商",
+        "市场分析",
+        "API Key",
+        "付费服务"
+      ],
+      "published": true,
+      "featured": false,
+      "probeStatus": "pass",
+      "homepage": "https://zoodata.ai/en",
+      "auth": {
+        "mode": "bearer",
+        "credentialName": "ZooData API Key",
+        "credentialPlaceholder": "填写 API Key，不加 Bearer 前缀",
+        "credentialDescription": "在 ZooData 账号中获取 API Key；仅保存在本机。",
+        "credentialHelpUrl": "https://zoodata.ai/en",
+        "credentialHelpLabel": "ZooData 官网"
+      },
+      "servers": [
+        {
+          "serverKey": "zoodata",
+          "serverName": "zoodata",
+          "transport": "streamable-http",
+          "url": "https://api.zoodata.ai/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看女士平底鞋市场画像",
+          "server": "zoodata",
+          "text": "查看 ZooData 美国 Amazon 女士平底鞋类目（679399011） 的最新市场画像，先返回实际类目名称，再解释规模、价格及竞争集中度。使用单类目查询，区分全市场与领先样本口径，注明日期和缺失值；先确认费用预算，再执行一次查询，不追加详情。"
+        },
+        {
+          "title": "观察耳机市场的价格和竞争",
+          "server": "zoodata",
+          "text": "研究美国 Amazon 耳机类目的价格分布、品牌集中度和市场趋势。先确认可用类目、数据日期和调用预算，经确认后查询；区分样本与全市场指标，不猜测缺失值。"
         }
       ]
     },

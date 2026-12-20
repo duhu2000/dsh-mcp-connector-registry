@@ -10,6 +10,10 @@ permissions:
   actions: read
   issues: write
 
+concurrency:
+  group: registry-health
+  cancel-in-progress: false
+
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -25,80 +29,99 @@ jobs:
         with:
           script: |
             const fs = require('node:fs');
-            const runs = await github.rest.actions.listWorkflowRuns({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'health.yml',
-              status: 'completed',
-              per_page: 10,
-            });
-            for (const run of runs.data.workflow_runs) {
-              if (run.id === context.runId) continue;
-              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                run_id: run.id,
+            const { join } = require('node:path');
+            try {
+              const runs = await github.rest.actions.listWorkflowRuns({
+                ...context.repo,
+                workflow_id: 'health.yml',
+                branch: process.env.GITHUB_REF_NAME,
+                status: 'completed',
+                per_page: 10,
               });
-              const artifact = artifacts.data.artifacts.find((item) => item.name === 'registry-probe-report' && !item.expired);
-              if (!artifact) continue;
-              const archive = await github.rest.actions.downloadArtifact({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                artifact_id: artifact.id,
-                archive_format: 'zip',
-              });
-              fs.writeFileSync('previous-health-state.zip', Buffer.from(archive.data));
-              break;
+              for (const run of runs.data.workflow_runs) {
+                if (run.run_number >= context.runNumber) continue;
+                const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                  ...context.repo,
+                  run_id: run.id,
+                });
+                const artifact = artifacts.data.artifacts.find((item) => item.name === 'registry-probe-report' && !item.expired);
+                if (!artifact) continue;
+                const archive = await github.rest.actions.downloadArtifact({
+                  ...context.repo,
+                  artifact_id: artifact.id,
+                  archive_format: 'zip',
+                });
+                fs.writeFileSync(join(process.env.RUNNER_TEMP, 'registry-health-previous.zip'), Buffer.from(archive.data));
+                break;
+              }
+            } catch {
+              core.setFailed('Previous Registry health state could not be downloaded.');
             }
-      - name: Extract previous health state when available
+      - name: Read the previous health state when available
+        shell: bash
         run: |
-          mkdir -p previous-health
-          if [ -f previous-health-state.zip ]; then
-            unzip -q previous-health-state.zip -d previous-health
+          if [ -f "$RUNNER_TEMP/registry-health-previous.zip" ]; then
+            if ! unzip -p "$RUNNER_TEMP/registry-health-previous.zip" health-state.json > "$RUNNER_TEMP/registry-health-previous.json" 2>/dev/null; then
+              echo 'Previous Registry health state could not be read.'
+              exit 1
+            fi
           fi
       - name: Probe public registry
         id: probe
         continue-on-error: true
-        run: npm run probe
-      - name: Update consecutive-failure state
-        if: always()
-        run: >-
-          node scripts/update-health-state.mjs
-          --report probe-report.json
-          --previous previous-health/health-state.json
-          --output health-state.json
-          --issue-body health-issue.md
+        shell: bash
+        run: |
+          npm run --silent probe -- --output "$RUNNER_TEMP/registry-health-raw.json" >/dev/null 2>&1
+      - name: Prepare the public health report
+        id: report
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/registry-health-public"
+          node scripts/update-health-state.mjs \
+            --catalog catalog.json \
+            --report "$RUNNER_TEMP/registry-health-raw.json" \
+            --previous "$RUNNER_TEMP/registry-health-previous.json" \
+            --public-report "$RUNNER_TEMP/registry-health-public/probe-report.json" \
+            --output "$RUNNER_TEMP/registry-health-public/health-state.json" \
+            --issue-body "$RUNNER_TEMP/registry-health-public/health-issue.md"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: steps.report.outcome == 'success'
         with:
           name: registry-probe-report
           retention-days: 90
+          if-no-files-found: error
           path: |
-            probe-report.json
-            health-state.json
-            health-issue.md
+            ${{ runner.temp }}/registry-health-public/probe-report.json
+            ${{ runner.temp }}/registry-health-public/health-state.json
+            ${{ runner.temp }}/registry-health-public/health-issue.md
       - name: Synchronize the threshold investigation issue
-        if: always()
+        if: steps.report.outcome == 'success'
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('node:fs');
-            const path = require('node:path');
+            const { join } = require('node:path');
             const { pathToFileURL } = require('node:url');
-            const state = JSON.parse(fs.readFileSync('health-state.json', 'utf8'));
-            const body = fs.readFileSync('health-issue.md', 'utf8');
-            const helperUrl = pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/discovery/github-issue.mjs')).href;
-            const { syncThresholdIssue } = await import(helperUrl);
-            const result = await syncThresholdIssue({
-              github,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: '[Health] Registry connectors need investigation',
-              marker: '<!-- dsh-registry-health-threshold -->',
-              body,
-              active: state.summary.investigationCount > 0,
-            });
-            core.info(`health issue ${result.action}${result.issueNumber ? `: #${result.issueNumber}` : ''}`);
+            const moduleUrl = pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/update-health-state.mjs')).href;
+            const { reconcileHealthIssue } = await import(moduleUrl);
+            let state, catalog;
+            try {
+              state = JSON.parse(fs.readFileSync(join(process.env.RUNNER_TEMP, 'registry-health-public', 'health-state.json'), 'utf8'));
+              catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
+            } catch {
+              core.setFailed('Registry health state could not be read. The investigation issue was left unchanged.');
+              return;
+            }
+            try {
+              const result = await reconcileHealthIssue({ github, ...context.repo, state, catalog });
+              if (!result) {
+                core.setFailed('Registry health state is invalid. The investigation issue was left unchanged.');
+                return;
+              }
+              core.info('Registry health issue ' + result.action);
+            } catch {
+              core.setFailed('Registry health issue could not be synchronized.');
+            }
       - name: Preserve probe failure after publishing trend evidence
-        if: steps.probe.outcome == 'failure'
+        if: always() && steps.probe.outcome == 'failure'
         run: exit 1

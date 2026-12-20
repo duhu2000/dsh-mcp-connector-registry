@@ -5,8 +5,10 @@
   "type": "module",
   "description": "Public connector catalog for dsh-mcp-connector",
   "scripts": {
+    "public:check": "node scripts/check-public-paths.mjs",
+    "public:hooks:install": "node scripts/install-public-pre-push.mjs",
     "test": "node --test",
-    "build": "node scripts/build-registry.mjs && node scripts/build-catalog-stats.mjs",
+    "build": "node scripts/build-registry.mjs && node scripts/build-catalog-stats.mjs && node scripts/build-catalog-docs.mjs",
     "validate": "npm run build && dsh-mcp-connector-probe catalog.json --validate-only",
     "check": "npm test && npm run validate && npm run assets:check",
     "assets:check": "node scripts/check-icon-assets.mjs",
@@ -22,7 +24,7 @@
     "candidates:stdio-preflight": "node scripts/run-stdio-preflight.mjs"
   },
   "devDependencies": {
-    "dsh-mcp-connector": "^0.2.73",
+    "dsh-mcp-connector": "^0.2.116",
     "zod": "^4.4.0"
   },
   "engines": {
