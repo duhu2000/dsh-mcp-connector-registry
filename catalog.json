@@ -3048,6 +3048,54 @@
     },
     {
       "schemaVersion": 1,
+      "id": "health-vietnam",
+      "name": "Health Vietnam · 越南医疗与亚太健康百科",
+      "vendor": "Health Vietnam",
+      "icon": "🩺",
+      "category": "调研分析",
+      "summary": "60 项临床计算器 / 52 套健康问卷 / 13.47 万+ 越南医疗机构 / 8 语种百科（免 Key 只读）",
+      "description": "连接 Health Vietnam 官方免费公共 MCP（CC-BY-4.0），提供 12 个声明 readOnlyHint=true 的只读工具，覆盖 60 项循证临床与营养评估公式的方法论及无状态计算（含 WHO 亚太 BMI、eGFR CKD-EPI 2021、HbA1c 换算等）、52 套交互式健康自测问卷方法学、ICD-10 与 WHO ATC 中英文及东南亚 8 语种（vi/en/zh/lo/km/my/th/id）知识枢纽，以及 134,700+ 家越南 34 省医疗机构与 3,400+ 医疗岗位目录检索。免账号、免 API Key；客户端需发送明确的非爬虫 HTTP User-Agent（默认脚本 UA 可能触发边缘防护）。所有计算器与医学文献仅作教育与研究参考，不构成医疗诊断或用药建议，请勿上传任何患者个人身份或隐私健康信息（PHI）。",
+      "tags": [
+        "医疗健康",
+        "公共数据",
+        "临床计算器",
+        "东南亚",
+        "免费公共入口"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://github.com/healthvietnam/healthvietnam.com",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "health-vietnam",
+          "transport": "streamable-http",
+          "url": "https://healthvietnam.com/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream",
+            "User-Agent": "dsh-mcp-connector/1.0"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看医疗专题与文章覆盖范围",
+          "text": "调用 Health Vietnam 的 list_health_topics（仅调用一次，不传递任何个人信息），用中文汇总可用的主要医疗专科、子分类、文章数量与计算器覆盖范围，并注明仅作健康参考、不替代临床诊疗。",
+          "server": "main"
+        },
+        {
+          "title": "查询 WHO 亚太 BMI 计算方法学档案",
+          "text": "使用 get_clinical_methodology 查询 slug 为 bmi（language 为 en）的计算器公开方法学、WHO 亚太阈值标准与参考文献，不传入任何个人身高体重数据；用中文简述公式来源与适用界值。",
+          "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "huayu-legal",
       "name": "元典法律数据",
       "vendor": "华宇元典",
