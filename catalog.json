@@ -3224,6 +3224,76 @@
     },
     {
       "schemaVersion": 1,
+      "id": "ikuai-router",
+      "name": "爱快路由器",
+      "vendor": "全讯汇聚（iKuai）",
+      "icon": "https://raw.githubusercontent.com/Das-pom/dsh-mcp-connector-registry/feat/ikuai-router/assets/ikuai-router.png",
+      "category": "开发工具",
+      "summary": "路由器系统状态 / 在线终端 / 日志排查 / 网络与安全配置",
+      "description": "通过官方发布的 ikuai-router-mcp npm 包启动本地 stdio Server，连接局域网或内网可达的爱快（iKuaiOS 4.0+）路由器。支持实时读取 CPU、内存与运行时长，查看在线终端与流量，检索系统与 DHCP 日志，并通过 ikuai-cli（github.com/ikuaidev/ikuai-cli）管理 DNS、DHCP、防火墙与流控规则。凭证仅保存在 DSH 本机，需运行在可访问路由器管理地址的环境中。",
+      "tags": [
+        "爱快",
+        "iKuai",
+        "路由器",
+        "网络运维",
+        "stdio"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://github.com/ikuaidev/ikuai-cli",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "api-key",
+        "credentialDescription": "路由器地址与开放 API 令牌仅保存在 DSH 本机，并注入本地 MCP 进程。需 iKuaiOS 4.0+ 固件。",
+        "credentialHelpLabel": "查看路由器开放 API 令牌获取说明",
+        "credentialFields": [
+          {
+            "key": "baseUrl",
+            "label": "路由器管理地址",
+            "placeholder": "https://192.168.1.1",
+            "required": true,
+            "secret": false
+          },
+          {
+            "key": "token",
+            "label": "开放 API 令牌",
+            "placeholder": "在路由器后台 系统设置 → 开放API 中生成",
+            "required": true,
+            "secret": true
+          }
+        ]
+      },
+      "servers": [
+        {
+          "serverKey": "ikuai-router",
+          "serverName": "ikuai-router",
+          "command": "npx",
+          "args": [
+            "-y",
+            "ikuai-router-mcp@1.0.0"
+          ],
+          "credentialBindings": {
+            "IKUAI_CLI_BASE_URL": "baseUrl",
+            "IKUAI_CLI_TOKEN": "token"
+          },
+          "transport": "stdio"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查看状态与在线终端",
+          "text": "看一下爱快路由器现在的 CPU、内存占用、运行时长以及当前在线终端列表",
+          "server": "ikuai-router"
+        },
+        {
+          "title": "排查近期系统与 DHCP 日志",
+          "text": "帮我查看爱快路由器最近的 DHCP 分配日志和系统日志，排查是否有异常掉线或频繁重连设备",
+          "server": "ikuai-router"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "ilostat-labour-statistics",
       "name": "ILOSTAT 全球劳工统计",
       "vendor": "Sidney Bissoli（独立社区项目）",
