@@ -3674,6 +3674,56 @@
     },
     {
       "schemaVersion": 1,
+      "id": "kunavo",
+      "name": "Kunavo 公开模型价格",
+      "vendor": "Kunavo",
+      "icon": "🧮",
+      "category": "开发工具",
+      "summary": "按模型 ID 比较公开美元单价、缓存读写费率和长上下文分档",
+      "description": "使用 Node.js 22 或更高版本。首次通过 npx 从 GitHub 下载指定提交的独立查价工具，禁用安装脚本。运行时仅访问 Kunavo 公开价目表，按分类分页或在同一份数据中比较最多四个模型。筛选参数留在本机。无需密钥，不查询账户、用量、任务或余额，不读取用户图片，也不能提交生成。公开价格可能有缓存，不能推断项目权限、优惠或实际账单。",
+      "tags": [
+        "Kunavo",
+        "MCP",
+        "模型价格",
+        "缓存",
+        "计费单位",
+        "stdio"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://github.com/cooldk/kunavo-prices-mcp",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "none"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "kunavo-prices-mcp",
+          "command": "npx",
+          "args": [
+            "--yes",
+            "--ignore-scripts",
+            "https://codeload.github.com/cooldk/kunavo-prices-mcp/tar.gz/dc1e10307949e276fc8717fd13ab566ed838f4ff"
+          ],
+          "transport": "stdio"
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询文本模型价格",
+          "text": "调用 list_prices，类别 category 选 text。列出第一页的模型 ID、每百万输入和输出 token 的美元单价，以及长上下文分档的生效条件。说明还有没有下一页。",
+          "server": "main"
+        },
+        {
+          "title": "比较两款模型的缓存费率",
+          "text": "调用 list_prices，类别 category 选 text。从中选两款不同模型，将两个完整 ID 作为 ids 传给 compare_prices，对比同一份公开价目中的缓存读取和写入单价。区分零费率和未提供费率。",
+          "server": "main"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "langfuse",
       "name": "Langfuse",
       "vendor": "社区连接器",

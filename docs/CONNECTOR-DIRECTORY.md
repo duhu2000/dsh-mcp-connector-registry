@@ -152,7 +152,7 @@
 
 ## 开发工具
 
-共 24 个连接器。
+共 25 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -168,6 +168,7 @@
 | [GitLab](../connectors/gitlab.json) | 代码仓库 / Merge Request / Issue / CI/CD | GitLab | oauth2-pkce | 公共目录 | unverified |
 | [IPinfo · IP地理与网络数据](../connectors/ipinfo-ip-data.json) | IP国家与洲 / ASN网络归属 / 地理与代理检测 | IPinfo | oauth2-pkce | 公共目录 | pass |
 | [Jenkins](../connectors/jenkins.json) | 任务状态 / 构建日志 / 流水线与作业管理 | 社区连接器 | api-key | 公共目录 | unverified |
+| [Kunavo 公开模型价格](../connectors/kunavo.json) | 按模型 ID 比较公开美元单价、缓存读写费率和长上下文分档 | Kunavo | none | 公共目录 | unverified |
 | [Langfuse](../connectors/langfuse.json) | LLM 追踪 / 会话 / Prompt / 可观测性分析 | 社区连接器 | api-key | 公共目录 | unverified |
 | [MongoDB](../connectors/mongodb.json) | 数据库查询 / Atlas 资源 / Schema 分析 / 只读模式 | MongoDB | api-key | 公共目录 | unverified |
 | [Neon](../connectors/neon.json) | Serverless Postgres / 项目 / 分支 / 数据库管理 | Neon | oauth2-pkce | 公共目录 | unverified |
