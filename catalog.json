@@ -3675,63 +3675,49 @@
     {
       "schemaVersion": 1,
       "id": "kunavo",
-      "name": "Kunavo API 用量与模型",
+      "name": "Kunavo 公开模型价格",
       "vendor": "Kunavo",
       "icon": "🧮",
       "category": "开发工具",
-      "summary": "查询可用模型及单价、密钥用量和可用余额，支持付费生成",
-      "description": "本机通过 npx 启动 Kunavo 官方 stdio 服务，需要 Node.js 20.3 或更高版本及 Kunavo API 密钥。查询模型、用量、余额和任务状态不产生推理费用。余额可能含账户级信息，请勿公开结果。聊天、图片生成或编辑、视频及音乐生成会将输入发往外部服务并按模型扣费，生成任务可能预留余额。发送提示或文件前请确认内容和费用。业务查询尚未验收。",
+      "summary": "按模型 ID 比较公开美元单价、缓存读写费率和长上下文分档",
+      "description": "使用 Node.js 22 或更高版本。首次通过 npx 从 GitHub 下载指定提交的独立查价工具，禁用安装脚本。运行时仅访问 Kunavo 公开价目表，按分类分页或在同一份数据中比较最多四个模型。筛选参数留在本机。无需密钥，不查询账户、用量、任务或余额，不读取用户图片，也不能提交生成。公开价格可能有缓存，不能推断项目权限、优惠或实际账单。",
       "tags": [
         "Kunavo",
         "MCP",
-        "API",
-        "用量",
         "模型价格",
+        "缓存",
+        "计费单位",
         "stdio"
       ],
       "published": true,
       "featured": false,
-      "homepage": "https://kunavo.com",
+      "homepage": "https://github.com/cooldk/kunavo-prices-mcp",
       "probeStatus": "unverified",
       "auth": {
-        "mode": "api-key",
-        "credentialDescription": "从 Kunavo 控制台创建独立项目密钥，建议限制模型和月度用量。DSH 在本机将密钥注入 stdio 子进程，后者用它向 Kunavo API 发起请求。请勿把密钥填写在对话中。",
-        "credentialHelpLabel": "查看密钥配置说明",
-        "credentialHelpUrl": "https://kunavo.com/zh/docs/quickstart",
-        "credentialFields": [
-          {
-            "key": "apiKey",
-            "label": "Kunavo API Key",
-            "placeholder": "请输入独立项目的 API 密钥",
-            "required": true,
-            "secret": true
-          }
-        ]
+        "mode": "none"
       },
       "servers": [
         {
           "serverKey": "main",
-          "serverName": "kunavo-mcp",
+          "serverName": "kunavo-prices-mcp",
           "command": "npx",
           "args": [
-            "-y",
-            "kunavo-mcp@0.1.0"
+            "--yes",
+            "--ignore-scripts",
+            "https://codeload.github.com/cooldk/kunavo-prices-mcp/tar.gz/dc1e10307949e276fc8717fd13ab566ed838f4ff"
           ],
-          "credentialBindings": {
-            "KUNAVO_API_KEY": "apiKey"
-          },
           "transport": "stdio"
         }
       ],
       "prompts": [
         {
-          "title": "比较两个聊天模型的单价",
-          "text": "仅调用 list_models，列出两个支持聊天的模型 ID、每百万输入和输出 token 的美元单价。若有长上下文分档，请注明切换条件。不要发起生成任务。",
+          "title": "查询文本模型价格",
+          "text": "调用 list_prices，类别 category 选 text。列出第一页的模型 ID、每百万输入和输出 token 的美元单价，以及长上下文分档的生效条件。说明还有没有下一页。",
           "server": "main"
         },
         {
-          "title": "核对可用余额",
-          "text": "仅调用 get_balance，说明可用余额与未完成任务预留额的区别。如果存在密钥月限额，请说明是否还可使用。不要展示密钥或账户标识，不要发起其他调用。",
+          "title": "比较两款模型的缓存费率",
+          "text": "调用 list_prices，类别 category 选 text。从中选两款不同模型，将两个完整 ID 作为 ids 传给 compare_prices，对比同一份公开价目中的缓存读取和写入单价。区分零费率和未提供费率。",
           "server": "main"
         }
       ]
