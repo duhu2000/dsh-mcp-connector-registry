@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "lanternfish-trademark-search",
+  "name": "蓝灯鱼商标查询",
+  "vendor": "北京蓝灯鱼智能科技有限公司",
+  "icon": "https://lanternfish.cn/favicon.png",
+  "category": "法律合规",
+  "summary": "全球商标数据 / 商标检索 / 名称、图形近似检索",
+  "description": "通过注册的【蓝灯鱼】账号登录并完成 OAuth 授权，支持商标名称近似检索、图形近似检索、申请人查询、申请号及注册号查询。图形检索可先申请原图上传凭证。可查国家或地区以账号权益为准。按账号权益及服务规则计费，查询可能扣次。已确认 OAuth 连接及发现 5 个工具。检索结果仅供参考，不构成法律意见，也不据此直接判断可否注册。",
+  "tags": [
+    "蓝灯鱼",
+    "lanternfish",
+    "商标",
+    "知识产权",
+    "近似检索",
+    "trademark search",
+    "OAuth",
+    "图形检索"
+  ],
+  "published": true,
+  "featured": false,
+  "homepage": "https://www.lanternfish.cn/",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "oauth2-pkce",
+    "issuer": "https://apiprod.lanternfish.cn/auth",
+    "scope": "trademark:read",
+    "clientName": "DeepSeek Harness - Lanternfish MCP",
+    "tokenEndpointAuthMethod": "none",
+    "grantSharing": "connector"
+  },
+  "servers": [
+    {
+      "serverKey": "lanternfish-trademark-search",
+      "serverName": "lanternfish-trademark-search",
+      "transport": "streamable-http",
+      "url": "https://mcpprod.lanternfish.cn/mcp",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "title": "查询第9类和第35类与蓝灯鱼名称近似的商标",
+      "server": "lanternfish-trademark-search",
+      "text": "查询中国大陆第9类和第35类中与“蓝灯鱼”名称近似的商标，列出名称、申请号或注册号、类别和法律状态。"
+    },
+    {
+      "title": "根据这张商标图案查询第32类近似商标",
+      "server": "lanternfish-trademark-search",
+      "text": "根据我提供的商标图案，查询中国大陆第32类近似商标，列出名称、申请号或注册号、类别和法律状态。"
+    },
+    {
+      "title": "查询注册号为12345678的商标详情",
+      "server": "lanternfish-trademark-search",
+      "text": "查询中国大陆注册号为12345678的商标详情，列出名称、申请号、注册号、类别、法律状态、商品服务和有效期。"
+    }
+  ]
+}
