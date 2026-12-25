@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "martllm",
+  "name": "MartLLM·模型市场",
+  "vendor": "MartLLM, Inc.",
+  "icon": "https://martllm.com/favicon.svg",
+  "category": "开发工具",
+  "summary": "1400+ 模型的单接口调用 / 先报价后运行 / OpenAI 与 Anthropic 兼容",
+  "description": "接入 MartLLM 的远程 MCP：一个 API 调用聊天、图像、视频、语音和音乐模型，端点同时兼容 OpenAI 与 Anthropic 格式。调用前可先取该次请求的价格，再决定是否执行，适合先控预算再跑批。免密层 /mcp/public 只提供 get_model、list_models 和 quote 三个只读工具；真正生成需要 Bearer API Key，Key 仅在 DSH 本机录入。无免费额度，按次计费，注册后有一次性的首充抵扣，具体单价以官网为准，不承诺持续可用或不变价。图像、视频和音乐属于计费副作用，先 quote 再执行。",
+  "tags": [
+    "LLM",
+    "模型市场",
+    "API 网关",
+    "图片生成",
+    "视频生成",
+    "语音"
+  ],
+  "published": true,
+  "featured": false,
+  "homepage": "https://martllm.com/docs/mcp",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "bearer",
+    "credentialName": "MartLLM API Key",
+    "credentialPlaceholder": "请输入 MartLLM API Key（不含 Bearer 前缀）",
+    "credentialDescription": "仅在 DSH 本机保存，通过 Authorization: Bearer 发送给 api.martllm.com。Key 不放入 URL、Prompt 或公共配置。按次计费无免费额度，媒体类调用前建议先 quote；余额与单价以官网为准。",
+    "credentialHelpLabel": "查看 MCP 接入与 API Key 说明"
+  },
+  "servers": [
+    {
+      "serverKey": "main",
+      "url": "https://api.martllm.com/mcp",
+      "serverName": "martllm",
+      "transport": "streamable-http",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  ],
+  "promptVariables": [
+    {
+      "name": "task",
+      "label": "任务描述",
+      "default": "一张黄昏的城市街景",
+      "placeholder": "例如：一张黄昏的城市街景",
+      "required": true
+    }
+  ],
+  "prompts": [
+    {
+      "title": "先比价再生成图片",
+      "text": "先调用 quote 查一次图片生成 {{task}} 的价格，列出候选模型和单价，再生成最便宜的一个。"
+    },
+    {
+      "title": "列出可用模型",
+      "text": "调用 list_models 列出当前可用的图像模型，按单价从低到高排列，不要执行生成。"
+    }
+  ]
+}
