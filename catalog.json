@@ -3920,35 +3920,32 @@
     {
       "schemaVersion": 1,
       "id": "martllm",
-      "name": "MartLLM·模型市场",
+      "name": "MartLLM·模型报价",
       "vendor": "MartLLM, Inc.",
       "icon": "https://martllm.com/favicon.svg",
       "category": "开发工具",
-      "summary": "1400+ 模型的单接口调用 / 先报价后运行 / OpenAI 与 Anthropic 兼容",
-      "description": "接入 MartLLM 的远程 MCP：一个 API 调用聊天、图像、视频、语音和音乐模型，端点同时兼容 OpenAI 与 Anthropic 格式。调用前可先取该次请求的价格，再决定是否执行，适合先控预算再跑批。免密层 /mcp/public 只提供 get_model、list_models 和 quote 三个只读工具；真正生成需要 Bearer API Key，Key 仅在 DSH 本机录入。无免费额度，按次计费，注册后有一次性的首充抵扣，具体单价以官网为准，不承诺持续可用或不变价。图像、视频和音乐属于计费副作用，先 quote 再执行。",
+      "summary": "免 Key 查模型与报价 / 只读三工具 / 不生成不扣费",
+      "description": "只接 MartLLM 的免密公共报价端点 /mcp/public，不需要账号或 API Key，也不在本机保存任何凭据。该端点只有 get_model、list_models 和 quote 三个只读工具，不能生成、不能花钱；本卡片到比完价为止，不触发付费生成。报价区分两种数：cost_usd 是按当前最优报价算出的估计价，max_cost_usd 是这笔请求的上限（hold）；实际扣费取实际接单的那家报价，可能更低或更高，所以要用 max_cost 卡住的是上限而不是估价。quote 会把 model、prompt、可选的 image_url / end_image_url（https 链接或 data: URI）、duration_seconds 等参数发给 api.martllm.com，只用于算价，图片不会被保存为账号素材；返回的 note 也写明本次未扣费。本卡片用合成输入示例（不接真实客户素材）。报价数据仅作比价参考，转售或再分发报价数据未获授权；服务为按次计费、无免费额度，付费生成不在本卡片范围。加载中固定发送 Accept: application/json, text/event-stream；响应只含工具结果，不含账号信息。",
       "tags": [
-        "LLM",
         "模型市场",
-        "API 网关",
+        "报价",
+        "比价",
+        "免 Key",
+        "公共入口",
         "图片生成",
-        "视频生成",
-        "语音"
+        "视频生成"
       ],
       "published": true,
       "featured": false,
       "homepage": "https://martllm.com/docs/mcp",
       "probeStatus": "unverified",
       "auth": {
-        "mode": "bearer",
-        "credentialName": "MartLLM API Key",
-        "credentialPlaceholder": "请输入 MartLLM API Key（不含 Bearer 前缀）",
-        "credentialDescription": "仅在 DSH 本机保存，通过 Authorization: Bearer 发送给 api.martllm.com。Key 不放入 URL、Prompt 或公共配置。按次计费无免费额度，媒体类调用前建议先 quote；余额与单价以官网为准。",
-        "credentialHelpLabel": "查看 MCP 接入与 API Key 说明"
+        "mode": "none"
       },
       "servers": [
         {
-          "serverKey": "main",
-          "url": "https://api.martllm.com/mcp",
+          "serverKey": "public",
+          "url": "https://api.martllm.com/mcp/public",
           "serverName": "martllm",
           "transport": "streamable-http",
           "headers": {
@@ -3959,20 +3956,27 @@
       "promptVariables": [
         {
           "name": "task",
-          "label": "任务描述",
-          "default": "一张黄昏的城市街景",
+          "label": "要比价的合成任务",
+          "default": "一张黄昏的城市街景，1024x1024",
           "placeholder": "例如：一张黄昏的城市街景",
           "required": true
         }
       ],
       "prompts": [
         {
-          "title": "先比价再生成图片",
-          "text": "先调用 quote 查一次图片生成 {{task}} 的价格，列出候选模型和单价，再生成最便宜的一个。"
+          "title": "比三家的图片报价",
+          "server": "public",
+          "text": "只用免密公共端点，调用 list_models 用 type=image 和 search 关键词找出三个图片模型，再用合成任务 {{task}} 分别 quote。列出每个模型的 cost_usd（估计价）和 max_cost_usd（上限），说明两者含义不同，最后指出最便宜的一个。不要生成。"
         },
         {
-          "title": "列出可用模型",
-          "text": "调用 list_models 列出当前可用的图像模型，按单价从低到高排列，不要执行生成。"
+          "title": "查一个模型能做什么",
+          "server": "public",
+          "text": "调用 get_model 传入一个图片模型的 model id，用中文说明返回的参数结构里哪些会影响价格（例如尺寸），以及哪些是可选的。不要生成。"
+        },
+        {
+          "title": "只报上限不比价",
+          "server": "public",
+          "text": "对合成任务 {{task}} 用 quote 取一个视频模型的 max_cost_usd，说明这是上限而非估价，并给出一次 quote 会发送的字段清单。不要生成。"
         }
       ]
     },
