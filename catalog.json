@@ -3742,6 +3742,66 @@
     },
     {
       "schemaVersion": 1,
+      "id": "lanternfish-trademark-search",
+      "name": "蓝灯鱼商标查询",
+      "vendor": "北京蓝灯鱼智能科技有限公司",
+      "icon": "https://lanternfish.cn/favicon.png",
+      "category": "法律合规",
+      "summary": "全球商标数据 / 商标检索 / 名称、图形近似检索",
+      "description": "通过蓝灯鱼官方 MCP 和本人账号 OAuth 授权，检索全球商标数据，支持名称近似、图形近似、申请人、申请号及注册号查询。覆盖全球44个国家和地区，实际可查范围以账号权益和工具参数为准。数据来自蓝灯鱼维护的商标数据库，包括国家知识产权局商标局、世界知识产权组织（WIPO）等官方来源及第三方商标数据，每日更新，但存在更新时差，结果仅供参考。按账号权益每次调用查询次数计费，费用及数据使用范围以账号权益和服务规则为准。图形检索可将原图上传至蓝灯鱼官方存储，处理完成后定时清除；图形上传不扣账号查询次数，后续图形查询可能扣次。授权范围为只读商标查询，图形检索图片仅作为查询条件。贡献者自测已完成生产 OAuth 连接和 5 个工具发现，其余工具未逐项验收，不代表维护者业务验收。检索结果需核对来源、法律状态及日期，不构成法律意见，也不据此直接认定商标可注册或不存在侵权风险。",
+      "tags": [
+        "蓝灯鱼",
+        "lanternfish",
+        "商标",
+        "知识产权",
+        "近似检索",
+        "trademark search",
+        "OAuth",
+        "图形检索"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://www.lanternfish.cn/",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "oauth2-pkce",
+        "issuer": "https://apiprod.lanternfish.cn/auth",
+        "scope": "trademark:read",
+        "clientName": "DeepSeek Harness - Lanternfish MCP",
+        "tokenEndpointAuthMethod": "none",
+        "grantSharing": "connector"
+      },
+      "servers": [
+        {
+          "serverKey": "lanternfish-trademark-search",
+          "serverName": "lanternfish-trademark-search",
+          "transport": "streamable-http",
+          "url": "https://mcpprod.lanternfish.cn/mcp",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "查询第9类和第35类与蓝灯鱼名称近似的商标",
+          "server": "lanternfish-trademark-search",
+          "text": "查询中国大陆第9类和第35类中与“蓝灯鱼”名称近似的商标。数据覆盖全球44个国家和地区，实际可查范围以账号权益为准。列出名称、申请号或注册号、类别和法律状态，缺失项标明未提供。结果仅供参考，不据此直接判断可注册性。"
+        },
+        {
+          "title": "根据这张商标图案查询第32类近似商标",
+          "server": "lanternfish-trademark-search",
+          "text": "根据我提供的商标图案，查询中国大陆第32类近似商标。如需上传原图，图片将上传至蓝灯鱼官方存储，处理完成后定时清除；图形上传不扣账号查询次数，后续图形查询可能按账号权益扣次。请先说明上述上传与扣次情况，待用户确认后再操作。数据覆盖全球44个国家和地区，实际可查范围以账号权益为准。列出名称、申请号或注册号、类别和法律状态，缺失项标明未提供。结果仅供参考，不据此直接判断可注册性。"
+        },
+        {
+          "title": "查询注册号为12345678的商标详情",
+          "server": "lanternfish-trademark-search",
+          "text": "查询中国大陆注册号为12345678的商标详情。数据覆盖全球44个国家和地区，实际可查范围以账号权益为准。列出名称、申请号、注册号、类别、法律状态、商品服务和有效期，缺失项标明未提供。结果仅供参考，不据此直接判断可注册性。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "line",
       "name": "LINE Messaging API",
       "vendor": "LINE",
