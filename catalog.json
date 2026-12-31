@@ -7675,6 +7675,58 @@
     },
     {
       "schemaVersion": 1,
+      "id": "wenshucha-judgments",
+      "name": "文书查·裁判文书检索与核验",
+      "vendor": "深圳星谱网络科技有限公司",
+      "icon": "https://www.wenshucha.com/apple-touch-icon.png",
+      "category": "法律合规",
+      "summary": "按争点检索类案，核对案号和裁判引文",
+      "description": "供律师和企业法务按关键词、法院及年份检索中国裁判文书，按案号读取库内可用正文，核对案号与引文。结果受收录范围和正文完整性限制，未命中不能推断案件不存在。需文书查 API Key，试用有限额，持续使用按套餐付费。",
+      "tags": [
+        "文书查",
+        "Wenshucha",
+        "裁判文书",
+        "类案检索",
+        "案号核验",
+        "引文核验"
+      ],
+      "published": true,
+      "featured": false,
+      "homepage": "https://www.wenshucha.com/mcp/?utm_source=dsh&utm_medium=connector",
+      "probeStatus": "unverified",
+      "auth": {
+        "mode": "api-key",
+        "apiKeyHeader": "X-API-Key",
+        "credentialName": "文书查 API Key",
+        "credentialPlaceholder": "请输入文书查签发的 API Key",
+        "credentialDescription": "使用本人或所在机构授权的密钥。请勿在对话中粘贴密钥。",
+        "credentialHelpLabel": "申请文书查接入",
+        "credentialHelpUrl": "https://www.wenshucha.com/mcp/apply/?utm_source=dsh&utm_medium=connector"
+      },
+      "servers": [
+        {
+          "serverKey": "main",
+          "serverName": "wenshucha-judgments",
+          "url": "https://mcp.wenshucha.com/mcp",
+          "transport": "streamable-http",
+          "headers": {
+            "Accept": "application/json, text/event-stream"
+          }
+        }
+      ],
+      "prompts": [
+        {
+          "title": "比较签收与验收的证据",
+          "text": "请在文书查检索买卖合同货款争议中涉及物流签收和质量验收的裁判文书，最多返回三条。列明案号、法院、裁判日期和命中片段，区分当事人的陈述与法院认定。片段不足时标明待查，不推断裁判结论。"
+        },
+        {
+          "title": "核对案号和引文",
+          "text": "请先向我索取公开案号和待核引文，再用文书查核对案号及引句。标明案号命中情况、可定位的原句与差异，重点检查陈述主体和否定词。未取得原文时说明无法核实。"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "wind-stock-data",
       "name": "Wind·股票数据",
       "vendor": "Wind 万得",
