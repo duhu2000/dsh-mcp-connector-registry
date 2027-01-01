@@ -13,7 +13,7 @@
 
 ## 法律合规
 
-共 7 个连接器。
+共 8 个连接器。
 
 | 数据源 / 连接器 | 用途 | 提供方 | 接入方式 | 来源 | 探测状态 |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | [摩知轮商标检索](../connectors/mozlen-trademark.json) | 国内外商标 / 图形近似 / 公告 / 商标裁文 | 摩知轮（北京摩知轮科技有限公司） | oauth2-pkce | 公共目录 | pass |
 | [北大法宝·法律检索](../connectors/pkulaw-legal.json) | 法规 / 法条 / 司法案例检索与引用核验 | 北大法宝 PKULaw | bearer | 公共目录 | unverified |
 | [权大师商标查询](../connectors/quandashi-trademark.json) | 商标检索 / 公告查询 / 全球商标数据 | 权大师 | bearer | 公共目录 | pass |
+| [文书查·裁判文书检索与核验](../connectors/wenshucha-judgments.json) | 按争点检索类案，核对案号和裁判引文 | 深圳星谱网络科技有限公司 | api-key | 公共目录 | unverified |
 | [威科先行](../connectors/wolterskluwer.json) | 法规 / 案例 / 法律检索 / 专业内容 | Wolters Kluwer | bearer | 公共目录 | unverified |
 
 ## 效率工具
